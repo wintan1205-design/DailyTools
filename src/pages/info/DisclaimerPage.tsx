@@ -6,7 +6,7 @@ export function DisclaimerPage() {
     <InfoLayout
       title="Disclaimer"
       path="/disclaimer"
-      description="Disclaimer DailyTools: hasil kalkulator bersifat estimasi dan bukan nasihat keuangan, pajak, hukum, atau akademik resmi."
+      description="Disclaimer DailyToolsID: hasil kalkulator bersifat estimasi dan bukan nasihat keuangan, pajak, hukum, atau akademik resmi."
     >
       <p>
         Semua tools di {SITE.name} disediakan untuk membantu perhitungan sehari-hari. Hasilnya bersifat{' '}

@@ -4,7 +4,7 @@
  * Ganti nilainya setelah informasi resmi tersedia. Jangan mengarang.
  */
 export const SITE = {
-  name: 'DailyTools',
+  name: 'DailyToolsID',
   tagline: 'Smart Tools for Everyday Needs.',
   description:
     'Kumpulan alat bantu online gratis untuk menghitung, mengonversi, dan menyelesaikan kebutuhan sehari-hari. Tanpa daftar akun, langsung dari browser.',

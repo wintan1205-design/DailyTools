@@ -143,7 +143,7 @@ function AllTools() {
 
   return (
     <section id="semua-tools" aria-labelledby="all-title" className="mt-14 scroll-mt-20">
-      <SectionHeading id="all-title" icon={LayoutGrid} title="All Tools" description={`Semua ${TOOLS.length} tools DailyTools.`} />
+      <SectionHeading id="all-title" icon={LayoutGrid} title="All Tools" description={`Semua ${TOOLS.length} tools DailyToolsID.`} />
       <div
         role="group"
         aria-label="Filter kategori"

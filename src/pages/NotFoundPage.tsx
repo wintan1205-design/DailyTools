@@ -6,7 +6,7 @@ import { Container } from '@/components/ui/Container'
 export function NotFoundPage() {
   return (
     <>
-      <Seo title="Halaman tidak ditemukan" description="Halaman yang kamu cari tidak ditemukan di DailyTools." path="/404" noindex />
+      <Seo title="Halaman tidak ditemukan" description="Halaman yang kamu cari tidak ditemukan di DailyToolsID." path="/404" noindex />
       <Container className="flex flex-col items-center py-20 text-center sm:py-28">
         <div className="icon-tile size-14">
           <SearchX className="size-7" aria-hidden />

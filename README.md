@@ -1,4 +1,6 @@
-# DailyTools
+# DailyToolsID
+
+Website: https://dailytoolsid.netlify.app
 
 **Smart Tools for Everyday Needs.** Platform alat bantu online gratis untuk kebutuhan sehari-hari di Indonesia.
 
@@ -41,7 +43,7 @@ npm run preview   # lihat hasil build
 ## Deploy ke Netlify
 
 Pengaturan sudah ada di `netlify.toml` (build: `npm run build`, folder: `dist`). Netlify otomatis mengisi alamat
-website untuk canonical URL dan sitemap. Jika memakai domain sendiri, atur variabel lingkungan `SITE_URL`
+website (cadangan: `https://dailytoolsid.netlify.app`) untuk canonical URL dan sitemap. Jika memakai domain sendiri, atur variabel lingkungan `SITE_URL`
 (contoh: `https://dailytools.id`).
 
 ## Menambah tools (Phase 2 dan seterusnya)

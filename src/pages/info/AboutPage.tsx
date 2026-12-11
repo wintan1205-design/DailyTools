@@ -8,7 +8,7 @@ export function AboutPage() {
     <InfoLayout
       title="Tentang Kami"
       path="/about"
-      description="Tentang DailyTools: platform alat bantu online gratis untuk kebutuhan sehari-hari masyarakat Indonesia, tanpa perlu daftar akun."
+      description="Tentang DailyToolsID: platform alat bantu online gratis untuk kebutuhan sehari-hari masyarakat Indonesia, tanpa perlu daftar akun."
     >
       <p>
         <strong>{SITE.name}</strong> ({SITE.tagline}) adalah platform yang menyediakan berbagai alat bantu digital untuk
@@ -24,7 +24,7 @@ export function AboutPage() {
         <li>Menghadirkan website yang cepat, ringan, dan mudah digunakan melalui HP.</li>
         <li>Mengembangkan platform secara bertahap berdasarkan kebutuhan pengguna.</li>
       </ul>
-      <h2>Untuk siapa DailyTools?</h2>
+      <h2>Untuk siapa DailyToolsID?</h2>
       <p>
         Pelajar dan mahasiswa, pekerja kantoran, pemilik UMKM, freelancer, dan siapa saja yang membutuhkan alat bantu
         praktis. Kami sedang menyiapkan {TOOLS.length} tools dalam 7 kategori. Lihat semuanya di{' '}
