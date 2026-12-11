@@ -12,7 +12,7 @@ describe('calculateDiscount', () => {
     [15_999, 12.5, 1_999.88, 13_999.12],
     [1_000_000_000_000, 7.5, 75_000_000_000, 925_000_000_000],
     [1, 50, 0.5, 0.5],
-  ])('harga %d diskon %d%% → potongan %d, akhir %d', (price, percent, discount, finalPrice) => {
+  ])('harga %s, diskon %s persen → potongan %s, harga akhir %s', (price, percent, discount, finalPrice) => {
     const r = calculateDiscount(price, percent)
     expect(r.discount).toBe(discount)
     expect(r.finalPrice).toBeCloseTo(finalPrice, 2)
