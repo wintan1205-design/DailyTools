@@ -1,5 +1,7 @@
 import { DiscountCalculator } from './kalkulator-diskon/DiscountCalculator'
 import { discountContent } from './kalkulator-diskon/content'
+import { PercentageCalculator } from './kalkulator-persentase/PercentageCalculator'
+import { percentageContent } from './kalkulator-persentase/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -10,4 +12,7 @@ import type { ToolPageDefinition } from './types'
  *   3. Ubah status tools di src/data/tools.ts menjadi 'available'.
  * Tes otomatis memastikan langkah 2 dan 3 selalu sinkron.
  */
-export const TOOL_PAGES: ToolPageDefinition[] = [{ content: discountContent, Component: DiscountCalculator }]
+export const TOOL_PAGES: ToolPageDefinition[] = [
+  { content: discountContent, Component: DiscountCalculator },
+  { content: percentageContent, Component: PercentageCalculator },
+]
