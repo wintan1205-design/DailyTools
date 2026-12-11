@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+/* Dark mode memakai class `.dark` pada <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Warna brand DailyTools (Master Blueprint) */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-navy: #0f172a;
+  --color-ink: #1e293b;
+  --color-surface: #f8fafc;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-card-hover: 0 4px 6px -1px rgb(15 23 42 / 0.06), 0 10px 24px -6px rgb(15 23 42 / 0.12);
+
+  --animate-fade-up: fade-up 0.4s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased dark:bg-navy dark:text-slate-200;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/60 dark:bg-ink;
+  }
+  .icon-tile {
+    @apply flex shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary dark:bg-primary/15 dark:text-blue-400;
+  }
+  .prose-dt {
+    @apply max-w-none text-[15px] leading-7 text-slate-600 dark:text-slate-300;
+  }
+  .prose-dt h2 {
+    @apply mt-10 mb-3 text-xl font-semibold tracking-tight text-ink dark:text-white;
+  }
+  .prose-dt p { @apply mb-4; }
+  .prose-dt ul { @apply mb-4 list-disc space-y-1.5 pl-5; }
+  .prose-dt a { @apply font-medium text-primary underline-offset-2 hover:underline dark:text-blue-400; }
+}

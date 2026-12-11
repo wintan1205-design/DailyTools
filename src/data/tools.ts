@@ -1,0 +1,100 @@
+import type { CategoryId } from './categories'
+
+/**
+ * Status tools:
+ * - 'coming-soon': sudah terdaftar, halaman belum dibuat (Phase 2 dan seterusnya).
+ * - 'available': halaman tools sudah berfungsi dan bisa dibuka.
+ */
+export type ToolStatus = 'coming-soon' | 'available'
+
+export interface Tool {
+  /** URL halaman tools, tanpa garis miring di depan. Contoh: 'kalkulator-diskon'. */
+  slug: string
+  name: string
+  category: CategoryId
+  /** Deskripsi singkat untuk kartu dan hasil pencarian. */
+  description: string
+  /** Kata kunci tambahan agar pencarian lebih mudah. */
+  keywords: string[]
+  status: ToolStatus
+  popular?: boolean
+  recommended?: boolean
+}
+
+/** Daftar lengkap 50 tools sesuai Master Blueprint DailyTools. */
+export const TOOLS: Tool[] = [
+  // ── Finance ──────────────────────────────────────────────
+  { slug: 'kalkulator-diskon', name: 'Kalkulator Diskon', category: 'finance', description: 'Hitung nominal diskon dan harga akhir setelah potongan.', keywords: ['diskon', 'potongan harga', 'promo', 'sale', 'discount'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-cicilan', name: 'Kalkulator Cicilan', category: 'finance', description: 'Estimasi cicilan bulanan dengan metode flat atau anuitas.', keywords: ['cicilan', 'kredit', 'pinjaman', 'angsuran', 'flat', 'anuitas', 'kpr'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-tabungan', name: 'Kalkulator Tabungan', category: 'finance', description: 'Perkirakan waktu yang dibutuhkan untuk mencapai target tabungan.', keywords: ['tabungan', 'menabung', 'target', 'saving'], status: 'coming-soon' },
+  { slug: 'kalkulator-bunga', name: 'Kalkulator Bunga', category: 'finance', description: 'Hitung bunga sederhana atau bunga majemuk dari modal awal.', keywords: ['bunga', 'majemuk', 'sederhana', 'compound', 'interest', 'deposito'], status: 'coming-soon' },
+  { slug: 'split-bill', name: 'Split Bill', category: 'finance', description: 'Bagi tagihan bersama secara rata atau dengan nominal khusus.', keywords: ['bagi tagihan', 'patungan', 'split', 'bill', 'makan bersama'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-persentase', name: 'Kalkulator Persentase', category: 'finance', description: 'Hitung persentase, nilai dari persen, dan perubahan persentase.', keywords: ['persen', 'persentase', 'percent', '%'], status: 'coming-soon', recommended: true },
+  { slug: 'kalkulator-pajak', name: 'Kalkulator Pajak', category: 'finance', description: 'Hitung pajak dan total akhir dengan tarif yang kamu tentukan sendiri.', keywords: ['pajak', 'ppn', 'tax', 'tarif'], status: 'coming-soon' },
+  { slug: 'kalkulator-tip', name: 'Kalkulator Tip', category: 'finance', description: 'Hitung total tip dan pembagiannya per orang.', keywords: ['tip', 'tips', 'restoran'], status: 'coming-soon' },
+  { slug: 'kalkulator-kenaikan-harga', name: 'Kalkulator Kenaikan Harga', category: 'finance', description: 'Hitung harga baru setelah kenaikan persentase tertentu.', keywords: ['kenaikan harga', 'naik', 'inflasi'], status: 'coming-soon' },
+  { slug: 'kalkulator-perbandingan-harga', name: 'Kalkulator Perbandingan Harga', category: 'finance', description: 'Bandingkan harga per satuan dan temukan pilihan paling hemat.', keywords: ['bandingkan harga', 'harga per satuan', 'hemat', 'murah'], status: 'coming-soon', recommended: true },
+
+  // ── Business & UMKM ─────────────────────────────────────
+  { slug: 'kalkulator-hpp', name: 'Kalkulator HPP', category: 'business', description: 'Hitung harga pokok produksi (HPP) per unit produk.', keywords: ['hpp', 'harga pokok', 'modal', 'biaya produksi', 'umkm'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-keuntungan', name: 'Kalkulator Keuntungan', category: 'business', description: 'Hitung keuntungan dari total pendapatan dikurangi total biaya.', keywords: ['untung', 'laba', 'profit', 'rugi'], status: 'coming-soon' },
+  { slug: 'kalkulator-margin', name: 'Kalkulator Margin', category: 'business', description: 'Hitung persentase margin keuntungan terhadap pendapatan.', keywords: ['margin', 'profit margin', 'laba'], status: 'coming-soon', recommended: true },
+  { slug: 'kalkulator-markup', name: 'Kalkulator Markup', category: 'business', description: 'Hitung persentase markup keuntungan terhadap modal.', keywords: ['markup', 'mark up', 'modal'], status: 'coming-soon' },
+  { slug: 'kalkulator-bep', name: 'Kalkulator BEP', category: 'business', description: 'Hitung titik impas (break even point) dalam jumlah unit.', keywords: ['bep', 'break even', 'titik impas', 'balik modal'], status: 'coming-soon', recommended: true },
+  { slug: 'kalkulator-harga-jual', name: 'Kalkulator Harga Jual', category: 'business', description: 'Tentukan harga jual dari HPP dan target margin atau markup.', keywords: ['harga jual', 'pricing', 'menentukan harga'], status: 'coming-soon' },
+  { slug: 'kalkulator-komisi', name: 'Kalkulator Komisi', category: 'business', description: 'Hitung komisi penjualan beserta bonus tambahan.', keywords: ['komisi', 'sales', 'bonus', 'fee'], status: 'coming-soon' },
+  { slug: 'kalkulator-target-penjualan', name: 'Kalkulator Target Penjualan', category: 'business', description: 'Hitung jumlah penjualan yang dibutuhkan untuk mencapai target.', keywords: ['target penjualan', 'omzet', 'sales target'], status: 'coming-soon' },
+
+  // ── Education ───────────────────────────────────────────
+  { slug: 'kalkulator-ipk', name: 'Kalkulator IPK', category: 'education', description: 'Hitung Indeks Prestasi Kumulatif dengan skala nilai kampusmu.', keywords: ['ipk', 'gpa', 'indeks prestasi', 'kuliah', 'mahasiswa'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-ips', name: 'Kalkulator IPS', category: 'education', description: 'Hitung Indeks Prestasi Semester untuk satu semester.', keywords: ['ips', 'indeks prestasi semester', 'kuliah'], status: 'coming-soon' },
+  { slug: 'kalkulator-nilai-akhir', name: 'Kalkulator Nilai Akhir', category: 'education', description: 'Hitung nilai akhir dari beberapa komponen dan bobotnya.', keywords: ['nilai akhir', 'bobot', 'uts', 'uas', 'tugas'], status: 'coming-soon' },
+  { slug: 'kalkulator-rata-rata', name: 'Kalkulator Rata-rata', category: 'education', description: 'Hitung nilai rata-rata dari sekumpulan angka.', keywords: ['rata-rata', 'mean', 'average'], status: 'coming-soon' },
+  { slug: 'kalkulator-persentase-nilai', name: 'Kalkulator Persentase Nilai', category: 'education', description: 'Ubah skor menjadi persentase dari nilai maksimal.', keywords: ['persentase nilai', 'skor', 'nilai ujian'], status: 'coming-soon' },
+  { slug: 'kalkulator-konversi-nilai', name: 'Kalkulator Konversi Nilai', category: 'education', description: 'Konversi nilai angka ke huruf sesuai skala yang dipakai.', keywords: ['konversi nilai', 'nilai huruf', 'skala nilai'], status: 'coming-soon' },
+  { slug: 'word-counter', name: 'Word Counter', category: 'education', description: 'Hitung jumlah kata, kalimat, dan paragraf dalam teks.', keywords: ['hitung kata', 'jumlah kata', 'word count'], status: 'coming-soon', popular: true },
+
+  // ── Text Tools ──────────────────────────────────────────
+  { slug: 'character-counter', name: 'Character Counter', category: 'text-tools', description: 'Hitung jumlah karakter dengan atau tanpa spasi.', keywords: ['hitung karakter', 'jumlah huruf', 'character count'], status: 'coming-soon' },
+  { slug: 'case-converter', name: 'Case Converter', category: 'text-tools', description: 'Ubah teks menjadi huruf besar, kecil, atau kapital tiap kata.', keywords: ['huruf besar', 'huruf kecil', 'uppercase', 'lowercase', 'kapital'], status: 'coming-soon', recommended: true },
+  { slug: 'remove-duplicate-lines', name: 'Remove Duplicate Lines', category: 'text-tools', description: 'Hapus baris yang sama dari daftar atau teks panjang.', keywords: ['hapus duplikat', 'baris ganda', 'duplicate'], status: 'coming-soon' },
+  { slug: 'text-reverser', name: 'Text Reverser', category: 'text-tools', description: 'Balik urutan huruf, kata, atau baris dalam teks.', keywords: ['balik teks', 'reverse', 'terbalik'], status: 'coming-soon' },
+  { slug: 'remove-extra-spaces', name: 'Remove Extra Spaces', category: 'text-tools', description: 'Rapikan teks dengan menghapus spasi yang berlebihan.', keywords: ['hapus spasi', 'spasi berlebih', 'rapikan teks'], status: 'coming-soon' },
+  { slug: 'line-counter', name: 'Line Counter', category: 'text-tools', description: 'Hitung jumlah baris dalam teks, termasuk baris kosong.', keywords: ['hitung baris', 'jumlah baris', 'line count'], status: 'coming-soon' },
+
+  // ── Digital Tools ───────────────────────────────────────
+  { slug: 'qr-code-generator', name: 'QR Code Generator', category: 'digital-tools', description: 'Buat QR code dari link atau teks dan unduh gambarnya.', keywords: ['qr', 'qr code', 'kode qr', 'barcode'], status: 'coming-soon', popular: true },
+  { slug: 'password-generator', name: 'Password Generator', category: 'digital-tools', description: 'Buat password acak yang kuat langsung di perangkatmu.', keywords: ['password', 'kata sandi', 'sandi acak', 'keamanan'], status: 'coming-soon', popular: true },
+  { slug: 'barcode-generator', name: 'Barcode Generator', category: 'digital-tools', description: 'Buat barcode untuk produk atau inventaris.', keywords: ['barcode', 'kode batang', 'produk'], status: 'coming-soon' },
+  { slug: 'url-encoder', name: 'URL Encoder', category: 'digital-tools', description: 'Encode dan decode teks agar aman dipakai di URL.', keywords: ['url encode', 'url decode', 'percent encoding'], status: 'coming-soon' },
+  { slug: 'base64-converter', name: 'Base64 Converter', category: 'digital-tools', description: 'Ubah teks ke format Base64 dan sebaliknya.', keywords: ['base64', 'encode', 'decode'], status: 'coming-soon' },
+  { slug: 'uuid-generator', name: 'UUID Generator', category: 'digital-tools', description: 'Buat UUID versi 4 secara acak untuk kebutuhan aplikasi.', keywords: ['uuid', 'guid', 'id unik'], status: 'coming-soon' },
+
+  // ── Unit Converter ──────────────────────────────────────
+  { slug: 'konversi-panjang', name: 'Konversi Panjang', category: 'unit-converter', description: 'Konversi meter, sentimeter, inci, kaki, mil, dan lainnya.', keywords: ['meter', 'cm', 'inci', 'kaki', 'mil', 'km', 'panjang'], status: 'coming-soon' },
+  { slug: 'konversi-berat', name: 'Konversi Berat', category: 'unit-converter', description: 'Konversi kilogram, gram, ons, pon, dan satuan berat lainnya.', keywords: ['kg', 'gram', 'ons', 'pon', 'berat', 'massa'], status: 'coming-soon' },
+  { slug: 'konversi-suhu', name: 'Konversi Suhu', category: 'unit-converter', description: 'Konversi suhu Celsius, Fahrenheit, dan Kelvin.', keywords: ['celsius', 'fahrenheit', 'kelvin', 'suhu'], status: 'coming-soon', recommended: true },
+  { slug: 'konversi-luas', name: 'Konversi Luas', category: 'unit-converter', description: 'Konversi meter persegi, hektare, are, dan satuan luas lainnya.', keywords: ['m2', 'hektare', 'are', 'luas tanah'], status: 'coming-soon' },
+  { slug: 'konversi-volume', name: 'Konversi Volume', category: 'unit-converter', description: 'Konversi liter, mililiter, meter kubik, galon, dan lainnya.', keywords: ['liter', 'ml', 'galon', 'kubik', 'volume'], status: 'coming-soon' },
+  { slug: 'konversi-kecepatan', name: 'Konversi Kecepatan', category: 'unit-converter', description: 'Konversi km/jam, m/detik, mil/jam, dan knot.', keywords: ['km/jam', 'mph', 'knot', 'kecepatan'], status: 'coming-soon' },
+
+  // ── Lifestyle & Productivity ────────────────────────────
+  { slug: 'kalkulator-umur', name: 'Kalkulator Umur', category: 'lifestyle', description: 'Hitung umur secara tepat dalam tahun, bulan, dan hari.', keywords: ['umur', 'usia', 'tanggal lahir', 'age'], status: 'coming-soon', recommended: true },
+  { slug: 'date-calculator', name: 'Date Calculator', category: 'lifestyle', description: 'Hitung selisih dua tanggal atau tambah dan kurangi hari.', keywords: ['tanggal', 'selisih hari', 'hitung hari', 'date'], status: 'coming-soon' },
+  { slug: 'countdown', name: 'Countdown', category: 'lifestyle', description: 'Hitung mundur menuju tanggal dan acara penting.', keywords: ['hitung mundur', 'countdown', 'timer', 'acara'], status: 'coming-soon' },
+  { slug: 'kalkulator-konsumsi-bbm', name: 'Kalkulator Konsumsi BBM', category: 'lifestyle', description: 'Hitung konsumsi dan biaya bahan bakar kendaraan.', keywords: ['bbm', 'bensin', 'konsumsi bahan bakar', 'km/liter'], status: 'coming-soon' },
+  { slug: 'kalkulator-biaya-listrik', name: 'Kalkulator Biaya Listrik', category: 'lifestyle', description: 'Perkirakan biaya listrik peralatan rumah dengan tarifmu sendiri.', keywords: ['listrik', 'kwh', 'tagihan listrik', 'watt'], status: 'coming-soon' },
+  { slug: 'kalkulator-kebutuhan-cat', name: 'Kalkulator Kebutuhan Cat', category: 'lifestyle', description: 'Perkirakan jumlah cat yang dibutuhkan untuk dinding.', keywords: ['cat', 'cat tembok', 'dinding', 'renovasi'], status: 'coming-soon' },
+  { slug: 'world-clock', name: 'World Clock', category: 'lifestyle', description: 'Lihat waktu saat ini di berbagai kota dunia.', keywords: ['jam dunia', 'zona waktu', 'timezone', 'waktu'], status: 'coming-soon' },
+]
+
+export const TOOL_MAP: Record<string, Tool> = Object.fromEntries(TOOLS.map((t) => [t.slug, t]))
+
+export const getToolsByCategory = (category: CategoryId): Tool[] =>
+  TOOLS.filter((t) => t.category === category)
+
+export const POPULAR_TOOLS = TOOLS.filter((t) => t.popular)
+export const RECOMMENDED_TOOLS = TOOLS.filter((t) => t.recommended)
+
+export const toolPath = (tool: Tool): string => `/${tool.slug}`
+export const isToolAvailable = (tool: Tool): boolean => tool.status === 'available'
