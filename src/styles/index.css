@@ -1,22 +1,44 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
 
 /* Dark mode memakai class `.dark` pada <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Warna brand DailyTools (Master Blueprint) */
+  /* Warna brand DailyToolsID.
+     Navy = identitas (logo, judul, elemen terpilih). Biru = aksen interaktif saja. */
   --color-primary: #2563eb;
   --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eff6ff;
+  --color-primary-soft: #eef3fe;
   --color-navy: #0f172a;
   --color-ink: #1e293b;
-  --color-surface: #f8fafc;
+  --color-surface: #f6f5f2;
+  --color-canvas: #fbfbf9;
+  /* Mode gelap: arang netral, bukan navy kebiruan. */
+  --color-night: #0f1114;
+  --color-night-card: #171a1f;
+  --color-night-raised: #1e2228;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+  /* Abu-abu netral hangat menggantikan slate (yang kebiruan). */
+  --color-slate-50: #f8f8f6;
+  --color-slate-100: #f1f0ed;
+  --color-slate-200: #e6e4df;
+  --color-slate-300: #d3d0c9;
+  --color-slate-400: #a29f97;
+  --color-slate-500: #74716a;
+  --color-slate-600: #55524c;
+  --color-slate-700: #34363b;
+  --color-slate-800: #25282d;
+  --color-slate-900: #1a1d21;
+  --color-slate-950: #0f1114;
+  --color-blue-300: #a9c4fb;
+  --color-blue-400: #7ea6f8;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
-  --shadow-card-hover: 0 4px 6px -1px rgb(15 23 42 / 0.06), 0 10px 24px -6px rgb(15 23 42 / 0.12);
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04);
+  --shadow-card-hover: 0 1px 2px rgb(28 25 23 / 0.04), 0 12px 32px -14px rgb(15 23 42 / 0.16);
 
   --animate-fade-up: fade-up 0.4s ease-out both;
   @keyframes fade-up {
@@ -33,7 +55,7 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased dark:bg-navy dark:text-slate-200;
+    @apply bg-canvas font-sans text-ink antialiased dark:bg-night dark:text-slate-200;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -52,10 +74,10 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/60 dark:bg-ink;
+    @apply rounded-2xl border border-slate-200/90 bg-white shadow-card dark:border-white/[0.07] dark:bg-night-card dark:shadow-none;
   }
   .icon-tile {
-    @apply flex shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary dark:bg-primary/15 dark:text-blue-400;
+    @apply flex shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-surface text-navy dark:border-white/[0.06] dark:bg-night-raised dark:text-slate-200;
   }
   .prose-dt {
     @apply max-w-none text-[15px] leading-7 text-slate-600 dark:text-slate-300;

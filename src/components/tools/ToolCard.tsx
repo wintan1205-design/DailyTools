@@ -23,8 +23,8 @@ export function ToolCard({ tool, showCategory = true }: Props) {
   return (
     <article
       className={cn(
-        'card group relative flex h-full flex-col p-4 transition-all duration-200',
-        available && 'hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card-hover',
+        'card group relative flex h-full flex-col p-5 transition-all duration-200',
+        available && 'hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-white/15 hover:shadow-card-hover',
       )}
     >
       <div className="flex items-start gap-3">
