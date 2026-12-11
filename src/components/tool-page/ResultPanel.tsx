@@ -1,0 +1,150 @@
+import { Check, Copy, Share2, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { copyText } from '@/lib/clipboard'
+import { cn } from '@/lib/cn'
+import { Button } from './form/Button'
+
+export interface ResultRow {
+  label: string
+  value: string
+  /** Baris utama ditampilkan besar. */
+  primary?: boolean
+}
+
+interface Props {
+  /** Null = belum ada hasil (tampilkan petunjuk). */
+  rows: ResultRow[] | null
+  /** Kalimat penjelasan hasil. */
+  explanation?: ReactNode
+  /** Teks yang disalin / dibagikan. */
+  shareText?: string
+  /** Judul saat dibagikan. */
+  shareTitle?: string
+  emptyText?: string
+  /**
+   * Naikkan angka ini setiap kali tombol Hitung berhasil ditekan.
+   * Di HP, area hasil akan digulir ke layar jika belum terlihat.
+   */
+  revealSignal?: number
+}
+
+/**
+ * Area hasil: menampilkan angka hasil, penjelasan, tombol salin, dan tombol bagikan.
+ * Tombol bagikan hanya muncul jika browser mendukung (misalnya Safari iPhone).
+ */
+export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyText, revealSignal }: Props) {
+  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
+  const [canShare, setCanShare] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!revealSignal || !sectionRef.current) return
+    const rect = sectionRef.current.getBoundingClientRect()
+    // Hanya gulir jika bagian atas hasil tidak terlihat di layar.
+    if (rect.top > window.innerHeight - 120 || rect.top < 0) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      sectionRef.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
+  }, [revealSignal])
+
+  useEffect(() => {
+    setCanShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function')
+    return () => window.clearTimeout(timer.current)
+  }, [])
+
+  useEffect(() => setCopied(null), [shareText])
+
+  const onCopy = async () => {
+    if (!shareText) return
+    const ok = await copyText(shareText)
+    setCopied(ok ? 'ok' : 'fail')
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setCopied(null), 2500)
+  }
+
+  const onShare = async () => {
+    if (!shareText) return
+    try {
+      await navigator.share({ title: shareTitle, text: shareText })
+    } catch {
+      // Dibatalkan pengguna: tidak perlu pesan apa pun.
+    }
+  }
+
+  const primary = rows?.find((r) => r.primary)
+  const others = rows?.filter((r) => !r.primary) ?? []
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-labelledby="hasil-title"
+      className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-surface p-5 sm:p-6 dark:border-white/[0.07] dark:bg-night-raised"
+    >
+      <h2 id="hasil-title" className="text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+        Hasil
+      </h2>
+
+      <div aria-live="polite" className="flex flex-1 flex-col">
+        {!rows ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center">
+            <Sparkles className="size-6 text-slate-300 dark:text-slate-600" aria-hidden />
+            <p className="max-w-xs text-sm text-slate-500 dark:text-slate-400">
+              {emptyText ?? 'Isi data di atas, lalu tekan Hitung. Hasilnya akan muncul di sini.'}
+            </p>
+          </div>
+        ) : (
+          <div className="animate-fade-up">
+            {primary && (
+              <div className="mt-3">
+                <p className="text-sm text-slate-600 dark:text-slate-300">{primary.label}</p>
+                <p className="mt-1 text-3xl font-extrabold tracking-tight break-words text-navy tabular-nums sm:text-4xl dark:text-white">
+                  {primary.value}
+                </p>
+              </div>
+            )}
+            {others.length > 0 && (
+              <dl className="mt-5 divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-white/[0.07] dark:border-white/[0.07]">
+                {others.map((r) => (
+                  <div key={r.label} className="flex items-baseline justify-between gap-4 py-3">
+                    <dt className="text-sm text-slate-600 dark:text-slate-300">{r.label}</dt>
+                    <dd className="text-right text-[15px] font-semibold break-all text-ink tabular-nums dark:text-white">
+                      {r.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {explanation && (
+              <p className="mt-4 rounded-xl bg-white p-3.5 text-sm leading-relaxed text-slate-600 dark:bg-night-card dark:text-slate-300">
+                {explanation}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      {rows && shareText && (
+        <div className="mt-5 flex gap-3">
+          <Button variant="secondary" onClick={onCopy} className="flex-1">
+            {copied === 'ok' ? (
+              <Check className="size-[18px] text-emerald-600 dark:text-emerald-400" aria-hidden />
+            ) : (
+              <Copy className="size-[18px]" aria-hidden />
+            )}
+            {copied === 'ok' ? 'Tersalin' : copied === 'fail' ? 'Gagal menyalin' : 'Salin hasil'}
+          </Button>
+          {canShare && (
+            <Button variant="secondary" onClick={onShare} className={cn('flex-1')}>
+              <Share2 className="size-[18px]" aria-hidden />
+              Bagikan
+            </Button>
+          )}
+        </div>
+      )}
+      <p className="sr-only" aria-live="assertive">
+        {copied === 'ok' ? 'Hasil berhasil disalin' : copied === 'fail' ? 'Hasil gagal disalin' : ''}
+      </p>
+    </section>
+  )
+}
