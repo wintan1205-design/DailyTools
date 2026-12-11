@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom'
 import { SITE } from '@/config/site'
 
+// Logo "Rakit (I + D)": batang biru (I) + lengkung navy (D) yang dirakit menjadi huruf D.
 export function LogoMark({ className = 'size-8' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="9" className="fill-navy dark:fill-white" />
-      <rect x="8" y="8" width="7" height="7" rx="2" className="fill-white dark:fill-navy" />
-      <rect x="17" y="8" width="7" height="7" rx="2" className="fill-white dark:fill-navy" fillOpacity=".45" />
-      <rect x="8" y="17" width="7" height="7" rx="2" className="fill-white dark:fill-navy" fillOpacity=".45" />
-      <rect x="17" y="17" width="7" height="7" rx="3.5" fill="#3B82F6" />
+    <svg viewBox="0 0 48 48" className={className} aria-hidden>
+      <rect x="9" y="9" width="7.5" height="30" rx="3.75" className="fill-primary dark:fill-blue-400" />
+      <path
+        fillRule="evenodd"
+        d="M21 9h4a15 15 0 0 1 0 30h-4Z M21 16.5h4a7.5 7.5 0 0 1 0 15h-4Z"
+        className="fill-navy dark:fill-white"
+      />
     </svg>
   )
 }
