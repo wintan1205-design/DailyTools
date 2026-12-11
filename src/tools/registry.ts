@@ -8,6 +8,8 @@ import { ProfitCalculator } from './kalkulator-keuntungan/ProfitCalculator'
 import { profitContent } from './kalkulator-keuntungan/content'
 import { MarginCalculator } from './kalkulator-margin/MarginCalculator'
 import { marginContent } from './kalkulator-margin/content'
+import { MarkupCalculator } from './kalkulator-markup/MarkupCalculator'
+import { markupContent } from './kalkulator-markup/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -24,4 +26,5 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: hppContent, Component: HppCalculator },
   { content: profitContent, Component: ProfitCalculator },
   { content: marginContent, Component: MarginCalculator },
+  { content: markupContent, Component: MarkupCalculator },
 ]
