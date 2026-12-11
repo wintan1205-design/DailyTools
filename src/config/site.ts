@@ -6,6 +6,8 @@
 export const SITE = {
   name: 'DailyToolsID',
   tagline: 'Smart Tools for Everyday Needs.',
+  /** Judul homepage di Google dan saat dibagikan: memuat kata kunci bahasa Indonesia. */
+  homeTitle: 'DailyToolsID — Kalkulator & Alat Bantu Online Gratis',
   description:
     'Kumpulan alat bantu online gratis untuk menghitung, mengonversi, dan menyelesaikan kebutuhan sehari-hari. Tanpa daftar akun, langsung dari browser.',
   url: __SITE_URL__,

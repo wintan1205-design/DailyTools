@@ -17,7 +17,7 @@ interface SeoProps {
  * Semua tag ini ikut masuk ke HTML hasil prerender, jadi terbaca mesin pencari.
  */
 export function Seo({ title, description, path, jsonLd, noindex }: SeoProps) {
-  const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`
+  const fullTitle = title ? `${title} | ${SITE.name}` : SITE.homeTitle
   const url = absoluteUrl(path)
   const image = absoluteUrl(SITE.ogImage)
 

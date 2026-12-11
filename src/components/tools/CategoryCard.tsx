@@ -20,7 +20,7 @@ export function CategoryCard({ category }: { category: Category }) {
           <span className="sm:hidden">{count} tools</span>
           <span className="hidden sm:inline">{category.summary}</span>
         </p>
-        <p className="mt-2 hidden text-xs font-medium text-slate-400 sm:block dark:text-slate-500">{count} tools</p>
+        <p className="mt-2 hidden text-xs font-medium text-slate-500 sm:block dark:text-slate-400">{count} tools</p>
       </div>
       <ChevronRight className="size-5 text-slate-300 sm:hidden dark:text-slate-600" aria-hidden />
     </Link>

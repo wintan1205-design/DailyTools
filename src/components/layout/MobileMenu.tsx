@@ -45,8 +45,9 @@ export function MobileMenu({ open, onClose }: Props) {
         aria-label="Menu"
         inert={!open}
         className={cn(
-          'absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-night-card',
-          open ? 'translate-x-0' : 'translate-x-full',
+          'absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white transition-transform duration-300 ease-out dark:bg-night-card',
+          // Bayangan hanya saat terbuka, supaya tidak terlihat di tepi kanan layar saat menu tertutup.
+          open ? 'translate-x-0 shadow-2xl' : 'translate-x-full shadow-none',
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 pt-[env(safe-area-inset-top)] dark:border-slate-700">
@@ -68,7 +69,7 @@ export function MobileMenu({ open, onClose }: Props) {
             <LayoutGrid className="size-5 text-slate-400" aria-hidden /> Semua Tools
           </Link>
 
-          <p className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">Kategori</p>
+          <p className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Kategori</p>
           {CATEGORIES.map((c) => {
             const Icon = c.icon
             return (
@@ -81,7 +82,7 @@ export function MobileMenu({ open, onClose }: Props) {
             )
           })}
 
-          <p className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">Informasi</p>
+          <p className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Informasi</p>
           {INFO_PAGES.map((p) => (
             <NavLink key={p.path} to={p.path} className={item}>
               {p.name}

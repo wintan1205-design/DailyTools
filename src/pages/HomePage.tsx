@@ -21,7 +21,7 @@ function Hero() {
           {SITE.tagline}
         </p>
         <h1 className="mx-auto mt-6 max-w-3xl text-[2.1rem] leading-[1.12] font-extrabold tracking-[-0.03em] text-navy sm:text-6xl sm:leading-[1.05] dark:text-white">
-          All Your Everyday Tools <span className="text-slate-400 sm:block dark:text-slate-500">in One Place<span className="text-primary dark:text-blue-400">.</span></span>
+          All Your Everyday Tools <span className="text-slate-500 sm:block">in One Place<span className="text-primary dark:text-blue-400">.</span></span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
           Gunakan berbagai alat bantu online untuk menghitung, mengonversi, dan menyelesaikan kebutuhan sehari-hari
