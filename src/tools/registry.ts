@@ -1,3 +1,5 @@
+import { HppCalculator } from './kalkulator-hpp/HppCalculator'
+import { hppContent } from './kalkulator-hpp/content'
 import { DiscountCalculator } from './kalkulator-diskon/DiscountCalculator'
 import { discountContent } from './kalkulator-diskon/content'
 import { PercentageCalculator } from './kalkulator-persentase/PercentageCalculator'
@@ -15,4 +17,5 @@ import type { ToolPageDefinition } from './types'
 export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: discountContent, Component: DiscountCalculator },
   { content: percentageContent, Component: PercentageCalculator },
+  { content: hppContent, Component: HppCalculator },
 ]

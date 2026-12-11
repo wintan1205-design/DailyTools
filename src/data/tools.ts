@@ -36,7 +36,7 @@ export const TOOLS: Tool[] = [
   { slug: 'kalkulator-perbandingan-harga', name: 'Kalkulator Perbandingan Harga', category: 'finance', description: 'Bandingkan harga per satuan dan temukan pilihan paling hemat.', keywords: ['bandingkan harga', 'harga per satuan', 'hemat', 'murah'], status: 'coming-soon', recommended: true },
 
   // ── Business & UMKM ─────────────────────────────────────
-  { slug: 'kalkulator-hpp', name: 'Kalkulator HPP', category: 'business', description: 'Hitung harga pokok produksi (HPP) per unit produk.', keywords: ['hpp', 'harga pokok', 'modal', 'biaya produksi', 'umkm'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-hpp', name: 'Kalkulator HPP', category: 'business', description: 'Hitung harga pokok produksi (HPP) per unit produk.', keywords: ['hpp', 'harga pokok', 'modal', 'biaya produksi', 'umkm'], status: 'available', popular: true },
   { slug: 'kalkulator-keuntungan', name: 'Kalkulator Keuntungan', category: 'business', description: 'Hitung keuntungan dari total pendapatan dikurangi total biaya.', keywords: ['untung', 'laba', 'profit', 'rugi'], status: 'coming-soon' },
   { slug: 'kalkulator-margin', name: 'Kalkulator Margin', category: 'business', description: 'Hitung persentase margin keuntungan terhadap pendapatan.', keywords: ['margin', 'profit margin', 'laba'], status: 'coming-soon', recommended: true },
   { slug: 'kalkulator-markup', name: 'Kalkulator Markup', category: 'business', description: 'Hitung persentase markup keuntungan terhadap modal.', keywords: ['markup', 'mark up', 'modal'], status: 'coming-soon' },
