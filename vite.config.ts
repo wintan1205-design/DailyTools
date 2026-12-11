@@ -7,7 +7,7 @@ import { fileURLToPath, URL } from 'node:url'
 // Alamat website untuk canonical URL, Open Graph, dan sitemap.
 // Di Netlify, variabel `URL` otomatis berisi alamat utama website.
 // Bisa juga diatur manual lewat variabel `SITE_URL`.
-const siteUrl = (process.env.SITE_URL || process.env.URL || 'https://example.com').replace(/\/+$/, '')
+const siteUrl = (process.env.SITE_URL || process.env.URL || 'https://dailytoolsid.netlify.app').replace(/\/+$/, '')
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

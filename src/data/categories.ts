@@ -77,7 +77,7 @@ export const CATEGORIES: Category[] = [
     intro:
       'Tools untuk pelajar, mahasiswa, dan pengajar. Hitung IPK dan IPS, cek nilai akhir berdasarkan bobot, atau hitung jumlah kata tugas.',
     about: [
-      'Setiap kampus bisa memiliki skala nilai yang berbeda. Karena itu kalkulator IPK dan IPS di DailyTools dirancang agar skala nilainya dapat disesuaikan dengan ketentuan kampus masing-masing.',
+      'Setiap kampus bisa memiliki skala nilai yang berbeda. Karena itu kalkulator IPK dan IPS di DailyToolsID dirancang agar skala nilainya dapat disesuaikan dengan ketentuan kampus masing-masing.',
       'Word Counter membantu memastikan tulisan, esai, atau tugas sudah memenuhi batas jumlah kata yang diminta.',
     ],
   },

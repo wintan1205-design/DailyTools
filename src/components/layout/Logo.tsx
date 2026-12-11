@@ -18,7 +18,7 @@ export function Logo({ onClick }: { onClick?: () => void }) {
     <Link to="/" onClick={onClick} className="flex items-center gap-2 rounded-lg" aria-label={`${SITE.name}, ke beranda`}>
       <LogoMark />
       <span className="text-[17px] font-bold tracking-tight text-navy dark:text-white">
-        Daily<span className="text-primary dark:text-blue-400">Tools</span>
+        Daily<span className="text-primary dark:text-blue-400">Tools</span>ID
       </span>
     </Link>
   )

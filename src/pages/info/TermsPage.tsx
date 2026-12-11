@@ -7,7 +7,7 @@ export function TermsPage() {
     <InfoLayout
       title="Syarat & Ketentuan"
       path="/terms-of-service"
-      description="Syarat dan ketentuan penggunaan DailyTools, termasuk batasan tanggung jawab atas hasil perhitungan tools."
+      description="Syarat dan ketentuan penggunaan DailyToolsID, termasuk batasan tanggung jawab atas hasil perhitungan tools."
     >
       <p>
         Terakhir diperbarui: <Placeholder>{SITE.lastUpdated}</Placeholder>

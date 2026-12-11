@@ -6,7 +6,7 @@ export function ContactPage() {
     <InfoLayout
       title="Kontak"
       path="/contact"
-      description="Hubungi tim DailyTools untuk saran tools baru, laporan kesalahan perhitungan, atau pertanyaan seputar website."
+      description="Hubungi tim DailyToolsID untuk saran tools baru, laporan kesalahan perhitungan, atau pertanyaan seputar website."
     >
       <p>
         Punya saran tools baru, menemukan hasil perhitungan yang keliru, atau ingin bertanya? Kami senang mendengar

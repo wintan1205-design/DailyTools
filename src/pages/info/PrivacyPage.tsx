@@ -6,7 +6,7 @@ export function PrivacyPage() {
     <InfoLayout
       title="Kebijakan Privasi"
       path="/privacy-policy"
-      description="Kebijakan privasi DailyTools: data apa yang disimpan, bagaimana localStorage digunakan, dan hak kamu sebagai pengguna."
+      description="Kebijakan privasi DailyToolsID: data apa yang disimpan, bagaimana localStorage digunakan, dan hak kamu sebagai pengguna."
     >
       <p>
         Terakhir diperbarui: <Placeholder>{SITE.lastUpdated}</Placeholder>

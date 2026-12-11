@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const DIST = 'dist'
-const siteUrl = (process.env.SITE_URL || process.env.URL || 'https://example.com').replace(/\/+$/, '')
+const siteUrl = (process.env.SITE_URL || process.env.URL || 'https://dailytoolsid.netlify.app').replace(/\/+$/, '')
 const today = new Date().toISOString().slice(0, 10)
 
 const htmlFiles = readdirSync(DIST).filter((f) => f.endsWith('.html'))
