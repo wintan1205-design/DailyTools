@@ -7,7 +7,8 @@
     "dev": "vite-react-ssg dev",
     "build": "tsc -b && vite-react-ssg build && node scripts/postbuild.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
@@ -25,6 +26,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
-    "vite-react-ssg": "^0.9.3"
+    "vite-react-ssg": "^0.9.3",
+    "vitest": "^5.1.2"
   }
 }

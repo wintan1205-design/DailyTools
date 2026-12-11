@@ -24,7 +24,7 @@ export interface Tool {
 /** Daftar lengkap 50 tools sesuai Master Blueprint DailyTools. */
 export const TOOLS: Tool[] = [
   // ── Finance ──────────────────────────────────────────────
-  { slug: 'kalkulator-diskon', name: 'Kalkulator Diskon', category: 'finance', description: 'Hitung nominal diskon dan harga akhir setelah potongan.', keywords: ['diskon', 'potongan harga', 'promo', 'sale', 'discount'], status: 'coming-soon', popular: true },
+  { slug: 'kalkulator-diskon', name: 'Kalkulator Diskon', category: 'finance', description: 'Hitung nominal diskon dan harga akhir setelah potongan.', keywords: ['diskon', 'potongan harga', 'promo', 'sale', 'discount'], status: 'available', popular: true },
   { slug: 'kalkulator-cicilan', name: 'Kalkulator Cicilan', category: 'finance', description: 'Estimasi cicilan bulanan dengan metode flat atau anuitas.', keywords: ['cicilan', 'kredit', 'pinjaman', 'angsuran', 'flat', 'anuitas', 'kpr'], status: 'coming-soon', popular: true },
   { slug: 'kalkulator-tabungan', name: 'Kalkulator Tabungan', category: 'finance', description: 'Perkirakan waktu yang dibutuhkan untuk mencapai target tabungan.', keywords: ['tabungan', 'menabung', 'target', 'saving'], status: 'coming-soon' },
   { slug: 'kalkulator-bunga', name: 'Kalkulator Bunga', category: 'finance', description: 'Hitung bunga sederhana atau bunga majemuk dari modal awal.', keywords: ['bunga', 'majemuk', 'sederhana', 'compound', 'interest', 'deposito'], status: 'coming-soon' },
