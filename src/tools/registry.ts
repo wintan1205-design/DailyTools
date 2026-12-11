@@ -4,6 +4,12 @@ import { DiscountCalculator } from './kalkulator-diskon/DiscountCalculator'
 import { discountContent } from './kalkulator-diskon/content'
 import { PercentageCalculator } from './kalkulator-persentase/PercentageCalculator'
 import { percentageContent } from './kalkulator-persentase/content'
+import { ProfitCalculator } from './kalkulator-keuntungan/ProfitCalculator'
+import { profitContent } from './kalkulator-keuntungan/content'
+import { MarginCalculator } from './kalkulator-margin/MarginCalculator'
+import { marginContent } from './kalkulator-margin/content'
+import { MarkupCalculator } from './kalkulator-markup/MarkupCalculator'
+import { markupContent } from './kalkulator-markup/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -18,4 +24,7 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: discountContent, Component: DiscountCalculator },
   { content: percentageContent, Component: PercentageCalculator },
   { content: hppContent, Component: HppCalculator },
+  { content: profitContent, Component: ProfitCalculator },
+  { content: marginContent, Component: MarginCalculator },
+  { content: markupContent, Component: MarkupCalculator },
 ]
