@@ -70,13 +70,13 @@ export function Header() {
     cn(
       'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
       isActive
-        ? 'text-primary dark:text-blue-400'
+        ? 'text-navy font-semibold dark:text-white'
         : 'text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white',
     )
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-lg supports-[backdrop-filter]:bg-white/75 dark:border-slate-800 dark:bg-navy/85 dark:supports-[backdrop-filter]:bg-navy/75">
+      <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-canvas/85 backdrop-blur-lg supports-[backdrop-filter]:bg-canvas/75 dark:border-white/[0.06] dark:bg-night/85 dark:supports-[backdrop-filter]:bg-night/75">
         <Container className="flex h-16 items-center gap-2">
           <Logo />
 
@@ -127,7 +127,7 @@ export function Header() {
             <button
               type="button"
               onClick={openSearch}
-              className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-slate-200 bg-surface px-3 text-sm text-slate-400 transition-colors hover:border-slate-300 lg:flex dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"
+              className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-400 transition-colors hover:border-slate-300 lg:flex dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"
               aria-label="Cari tools"
             >
               <Search className="size-4" aria-hidden />

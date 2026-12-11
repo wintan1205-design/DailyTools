@@ -29,7 +29,7 @@ export function MobileMenu({ open, onClose }: Props) {
     cn(
       'flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
       isActive
-        ? 'bg-primary-soft text-primary dark:bg-primary/15 dark:text-blue-400'
+        ? 'bg-surface text-navy font-semibold dark:bg-night-raised dark:text-white'
         : 'text-ink hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800',
     )
 
@@ -45,7 +45,7 @@ export function MobileMenu({ open, onClose }: Props) {
         aria-label="Menu"
         inert={!open}
         className={cn(
-          'absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-ink',
+          'absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-night-card',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
       >

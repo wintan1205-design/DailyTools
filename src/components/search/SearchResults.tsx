@@ -44,7 +44,7 @@ export function SearchResults({ id, query, results, activeIndex, onHover, onPick
               tabIndex={-1}
               className={cn(
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors',
-                active ? 'bg-primary-soft dark:bg-primary/15' : 'hover:bg-slate-50 dark:hover:bg-slate-800',
+                active ? 'bg-surface dark:bg-night-raised' : 'hover:bg-slate-50 dark:hover:bg-slate-800',
               )}
             >
               <span className="icon-tile size-9">

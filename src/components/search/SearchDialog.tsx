@@ -53,7 +53,7 @@ export function SearchDialog({ open, onClose, inputRef }: Props) {
         aria-modal="true"
         aria-label="Cari tools"
         className={cn(
-          'relative flex h-full flex-col bg-white transition-transform duration-200 sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-2xl sm:shadow-2xl dark:bg-ink',
+          'relative flex h-full flex-col bg-white transition-transform duration-200 sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-2xl sm:shadow-2xl dark:bg-night-card',
           open ? 'translate-y-0' : '-translate-y-2',
         )}
       >
