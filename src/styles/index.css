@@ -25,7 +25,7 @@
   --color-slate-200: #e6e4df;
   --color-slate-300: #d3d0c9;
   --color-slate-400: #a29f97;
-  --color-slate-500: #74716a;
+  --color-slate-500: #69665f; /* digelapkan agar kontras teks min. 4,5:1 */
   --color-slate-600: #55524c;
   --color-slate-700: #34363b;
   --color-slate-800: #25282d;

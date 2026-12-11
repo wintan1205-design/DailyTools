@@ -95,7 +95,7 @@ export function SearchDialog({ open, onClose, inputRef }: Props) {
             />
           ) : (
             <div className="p-5">
-              <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Coba cari</p>
+              <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Coba cari</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {['Diskon', 'Cicilan', 'HPP', 'IPK', 'QR Code', 'Password', 'Suhu'].map((term) => (
                   <button

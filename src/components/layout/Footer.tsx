@@ -41,7 +41,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-400 dark:border-slate-800">
+        <div className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
           © {new Date().getFullYear()} {SITE.name}. Semua hasil perhitungan bersifat estimasi.
         </div>
       </Container>

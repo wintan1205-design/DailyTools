@@ -127,12 +127,12 @@ export function Header() {
             <button
               type="button"
               onClick={openSearch}
-              className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-400 transition-colors hover:border-slate-300 lg:flex dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"
+              className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-500 transition-colors hover:border-slate-300 lg:flex dark:text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"
               aria-label="Cari tools"
             >
               <Search className="size-4" aria-hidden />
               <span className="flex-1 text-left">Cari tools...</span>
-              <kbd className="rounded-md border border-slate-200 bg-white px-1.5 text-[11px] font-medium text-slate-400 dark:border-slate-700 dark:bg-slate-800">
+              <kbd className="rounded-md border border-slate-200 bg-white px-1.5 text-[11px] font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
                 /
               </kbd>
             </button>

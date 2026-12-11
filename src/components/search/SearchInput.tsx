@@ -30,7 +30,7 @@ export const SearchInput = forwardRef<HTMLInputElement, Props>(function SearchIn
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
         className={cn(
-          'w-full appearance-none rounded-2xl border border-slate-200 bg-white text-ink placeholder:text-slate-400 transition-shadow outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 dark:border-slate-700 dark:bg-night-card dark:text-white dark:placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden',
+          'w-full appearance-none rounded-2xl border border-slate-200 bg-white text-ink placeholder:text-slate-500 transition-shadow outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 dark:border-slate-700 dark:bg-night-card dark:text-white dark:placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden',
           // 16px minimal agar iPhone tidak zoom otomatis saat input disentuh.
           size === 'lg' ? 'h-14 pr-12 pl-12 text-base' : 'h-12 pr-11 pl-11 text-base',
         )}
