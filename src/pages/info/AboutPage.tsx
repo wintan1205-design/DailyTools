@@ -28,7 +28,7 @@ export function AboutPage() {
       <p>
         Pelajar dan mahasiswa, pekerja kantoran, pemilik UMKM, freelancer, dan siapa saja yang membutuhkan alat bantu
         praktis. Kami sedang menyiapkan {TOOLS.length} tools dalam 7 kategori. Lihat semuanya di{' '}
-        <Link to="/#semua-tools">halaman utama</Link>.
+        <Link to="/semua-tools">halaman Semua Tools</Link>.
       </p>
       <h2>Prinsip kami</h2>
       <ul>

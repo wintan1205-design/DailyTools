@@ -1,16 +1,19 @@
 import { ArrowRight, Clock, Flame, LayoutGrid, Lightbulb, ShieldCheck, Smartphone, Star, Zap } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { absoluteUrl, SITE } from '@/config/site'
-import { CATEGORIES, type CategoryId } from '@/data/categories'
+import { CATEGORIES } from '@/data/categories'
 import { POPULAR_TOOLS, RECOMMENDED_TOOLS, TOOL_MAP, TOOLS } from '@/data/tools'
 import { useFavorites, useRecentTools } from '@/hooks/useToolLists'
-import { cn } from '@/lib/cn'
+import { ALL_TOOLS_PATH } from '@/pages/AllToolsPage'
 import { Seo } from '@/components/seo/Seo'
 import { HeroSearch } from '@/components/search/HeroSearch'
 import { CategoryCard } from '@/components/tools/CategoryCard'
 import { ToolGrid } from '@/components/tools/ToolGrid'
 import { Container } from '@/components/ui/Container'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+
+/** Jumlah kartu maksimal untuk Popular dan Recommended di homepage. */
+const HOME_LIMIT = 6
 
 function Hero() {
   return (
@@ -76,30 +79,23 @@ function PersonalSections() {
 
   return (
     <>
-      <section aria-labelledby="recent-title" className="mt-16 sm:mt-24">
-        <SectionHeading
-          id="recent-title"
-          icon={Clock}
-          title="Recently Used"
-          description="Tools yang terakhir kamu buka di perangkat ini."
-          action={
-            recentTools.length > 0 && (
+      {/* Riwayat hanya tampil jika pengguna sudah pernah membuka tools. */}
+      {recentTools.length > 0 && (
+        <section aria-labelledby="recent-title" className="mt-16 sm:mt-24">
+          <SectionHeading
+            id="recent-title"
+            icon={Clock}
+            title="Recently Used"
+            description="Tools yang terakhir kamu buka di perangkat ini."
+            action={
               <button type="button" onClick={clearRecent} className="text-sm font-medium text-slate-500 hover:text-primary">
                 Hapus riwayat
               </button>
-            )
-          }
-        />
-        {recentTools.length > 0 ? (
-          <ToolGrid tools={recentTools} />
-        ) : (
-          <EmptyState
-            icon={Clock}
-            title="Belum ada riwayat"
-            text="Tools yang kamu gunakan akan muncul di sini supaya mudah dibuka lagi."
+            }
           />
-        )}
-      </section>
+          <ToolGrid tools={recentTools} />
+        </section>
+      )}
 
       <section aria-labelledby="favorite-title" className="mt-16 sm:mt-24">
         <SectionHeading
@@ -119,45 +115,6 @@ function PersonalSections() {
         )}
       </section>
     </>
-  )
-}
-
-function AllTools() {
-  const [filter, setFilter] = useState<CategoryId | 'all'>('all')
-  const tools = useMemo(() => (filter === 'all' ? TOOLS : TOOLS.filter((t) => t.category === filter)), [filter])
-  const chip = (active: boolean) =>
-    cn(
-      'shrink-0 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors',
-      active
-        ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy'
-        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-night-card dark:text-slate-300 dark:hover:border-slate-600',
-    )
-
-  return (
-    <section id="semua-tools" aria-labelledby="all-title" className="mt-16 scroll-mt-20 sm:mt-24">
-      <SectionHeading id="all-title" icon={LayoutGrid} title="All Tools" description={`Semua ${TOOLS.length} tools DailyToolsID.`} />
-      <div
-        role="group"
-        aria-label="Filter kategori"
-        className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
-      >
-        <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')} className={chip(filter === 'all')}>
-          Semua
-        </button>
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            aria-pressed={filter === c.id}
-            onClick={() => setFilter(c.id)}
-            className={chip(filter === c.id)}
-          >
-            {c.shortName}
-          </button>
-        ))}
-      </div>
-      <ToolGrid tools={tools} />
-    </section>
   )
 }
 
@@ -191,17 +148,28 @@ export function HomePage() {
 
         <section aria-labelledby="popular-title" className="mt-16 sm:mt-24">
           <SectionHeading id="popular-title" icon={Flame} title="Popular Tools" description="Tools yang paling sering dibutuhkan." />
-          <ToolGrid tools={POPULAR_TOOLS} />
+          <ToolGrid tools={POPULAR_TOOLS.slice(0, HOME_LIMIT)} />
         </section>
 
         <PersonalSections />
 
         <section aria-labelledby="rec-title" className="mt-16 sm:mt-24">
           <SectionHeading id="rec-title" icon={Lightbulb} title="Recommended Tools" description="Pilihan tools yang praktis untuk dicoba." />
-          <ToolGrid tools={RECOMMENDED_TOOLS} />
+          <ToolGrid tools={RECOMMENDED_TOOLS.slice(0, HOME_LIMIT)} />
         </section>
 
-        <AllTools />
+        <div className="mt-12 flex flex-col items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-6 text-center sm:mt-16 sm:p-8 dark:border-white/[0.07] dark:bg-night-card">
+          <p className="text-lg font-semibold text-navy dark:text-white">Butuh tools lain?</p>
+          <p className="max-w-md text-sm text-slate-500 dark:text-slate-400">
+            Lihat daftar lengkap {TOOLS.length} tools dalam 7 kategori, lengkap dengan filter per kategori.
+          </p>
+          <Link
+            to={ALL_TOOLS_PATH}
+            className="mt-2 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-[15px] font-semibold text-white shadow-sm transition-all hover:bg-primary-hover active:scale-[0.98]"
+          >
+            Lihat semua tools <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
       </Container>
     </>
   )

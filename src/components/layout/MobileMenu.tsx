@@ -1,6 +1,6 @@
 import { House, LayoutGrid, X } from 'lucide-react'
 import { useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { INFO_PAGES } from '@/config/navigation'
 import { CATEGORIES } from '@/data/categories'
 import { cn } from '@/lib/cn'
@@ -65,9 +65,9 @@ export function MobileMenu({ open, onClose }: Props) {
           <NavLink to="/" end className={item}>
             <House className="size-5 text-slate-400" aria-hidden /> Beranda
           </NavLink>
-          <Link to="/#semua-tools" onClick={onClose} className={item({ isActive: false })}>
+          <NavLink to="/semua-tools" className={item}>
             <LayoutGrid className="size-5 text-slate-400" aria-hidden /> Semua Tools
-          </Link>
+          </NavLink>
 
           <p className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Kategori</p>
           {CATEGORIES.map((c) => {
