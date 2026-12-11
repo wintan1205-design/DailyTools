@@ -115,9 +115,9 @@ export function Header() {
                 </div>
               )}
             </div>
-            <Link to="/#semua-tools" className={navLink({ isActive: false })}>
+            <NavLink to="/semua-tools" className={navLink}>
               Semua Tools
-            </Link>
+            </NavLink>
             <NavLink to="/about" className={navLink}>
               Tentang
             </NavLink>
