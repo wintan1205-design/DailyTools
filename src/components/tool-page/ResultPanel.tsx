@@ -98,7 +98,17 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
             {primary && (
               <div className="mt-3">
                 <p className="text-sm text-slate-600 dark:text-slate-300">{primary.label}</p>
-                <p className="mt-1 text-3xl font-extrabold tracking-tight break-words text-navy tabular-nums sm:text-4xl dark:text-white">
+                <p
+                  className={cn(
+                    'mt-1 font-extrabold tracking-tight break-words text-navy tabular-nums dark:text-white',
+                    // Angka sangat panjang (ratusan miliar ke atas) diperkecil sedikit agar tetap satu baris di HP.
+                    primary.value.length > 20
+                      ? 'text-xl sm:text-2xl'
+                      : primary.value.length > 15
+                        ? 'text-2xl sm:text-3xl'
+                        : 'text-3xl sm:text-4xl',
+                  )}
+                >
                   {primary.value}
                 </p>
               </div>
@@ -106,9 +116,11 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
             {others.length > 0 && (
               <dl className="mt-5 divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-white/[0.07] dark:border-white/[0.07]">
                 {others.map((r) => (
-                  <div key={r.label} className="flex items-baseline justify-between gap-4 py-3">
+                  // Jika label + angka tidak muat satu baris (HP kecil, angka miliaran),
+                  // angka turun utuh ke baris berikutnya (rata kanan), bukan terpotong di tengah.
+                  <div key={r.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-3">
                     <dt className="text-sm text-slate-600 dark:text-slate-300">{r.label}</dt>
-                    <dd className="text-right text-[15px] font-semibold break-all text-ink tabular-nums dark:text-white">
+                    <dd className="ml-auto max-w-full min-w-0 text-right text-[15px] font-semibold break-words text-ink tabular-nums dark:text-white">
                       {r.value}
                     </dd>
                   </div>
