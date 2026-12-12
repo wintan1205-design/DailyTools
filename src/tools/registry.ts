@@ -10,6 +10,14 @@ import { MarginCalculator } from './kalkulator-margin/MarginCalculator'
 import { marginContent } from './kalkulator-margin/content'
 import { MarkupCalculator } from './kalkulator-markup/MarkupCalculator'
 import { markupContent } from './kalkulator-markup/content'
+import { BepCalculator } from './kalkulator-bep/BepCalculator'
+import { bepContent } from './kalkulator-bep/content'
+import { SellingPriceCalculator } from './kalkulator-harga-jual/SellingPriceCalculator'
+import { sellingPriceContent } from './kalkulator-harga-jual/content'
+import { CommissionCalculator } from './kalkulator-komisi/CommissionCalculator'
+import { commissionContent } from './kalkulator-komisi/content'
+import { SalesTargetCalculator } from './kalkulator-target-penjualan/SalesTargetCalculator'
+import { salesTargetContent } from './kalkulator-target-penjualan/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -27,4 +35,8 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: profitContent, Component: ProfitCalculator },
   { content: marginContent, Component: MarginCalculator },
   { content: markupContent, Component: MarkupCalculator },
+  { content: bepContent, Component: BepCalculator },
+  { content: sellingPriceContent, Component: SellingPriceCalculator },
+  { content: commissionContent, Component: CommissionCalculator },
+  { content: salesTargetContent, Component: SalesTargetCalculator },
 ]
