@@ -14,6 +14,11 @@ import { parseRupiahInput, roundTo } from '@/lib/format'
 
 /** Batas nominal yang diterima: Rp1 triliun (sama dengan tools lain). */
 export const MAX_AMOUNT = 1_000_000_000_000
+/**
+ * Batas omzet hasil: Rp10.000 triliun. Di atas ini angka desimal komputer
+ * bisa kehilangan presisi sampai sen, jadi kalkulator meminta pengguna memeriksa input.
+ */
+export const MAX_RESULT = 10_000_000_000_000
 
 export interface BepResult {
   fixedCost: number
@@ -21,9 +26,13 @@ export interface BepResult {
   variableCost: number
   /** Harga jual − biaya variabel per unit. */
   contribution: number
-  /** Biaya tetap ÷ margin kontribusi, dibulatkan ke atas (unit bulat). */
+  /** BEP teoritis: biaya tetap ÷ margin kontribusi sebelum dibulatkan (2 desimal), bisa pecahan. */
+  bepUnitsExact: number
+  /** Omzet BEP teoritis: BEP teoritis × harga jual, tepat saat pendapatan = total biaya (2 desimal). */
+  bepRevenueExact: number
+  /** Biaya tetap ÷ margin kontribusi, dibulatkan ke atas (unit bulat minimum yang harus terjual). */
   bepUnits: number
-  /** BEP unit × harga jual (omzet saat BEP). */
+  /** BEP unit (sudah dibulatkan) × harga jual: omzet pada jumlah produk minimum. */
   bepRevenue: number
   /** Total biaya saat BEP unit terjual: biaya tetap + biaya variabel × BEP unit. */
   totalCostAtBep: number
@@ -42,7 +51,8 @@ export function calculateBep(fixedCost: number, price: number, variableCost: num
   if (!(price > variableCost)) throw new RangeError('Harga jual harus lebih besar dari biaya variabel.')
 
   const contribution = roundTo(price - variableCost, 2)
-  const bepUnits = Math.ceil(fixedCost / contribution)
+  const exactUnits = fixedCost / contribution
+  const bepUnits = Math.ceil(exactUnits)
   const bepRevenue = roundTo(bepUnits * price, 2)
   const totalCostAtBep = roundTo(fixedCost + bepUnits * variableCost, 2)
   return {
@@ -50,6 +60,8 @@ export function calculateBep(fixedCost: number, price: number, variableCost: num
     price,
     variableCost,
     contribution,
+    bepUnitsExact: roundTo(exactUnits, 2),
+    bepRevenueExact: roundTo(exactUnits * price, 2),
     bepUnits,
     bepRevenue,
     totalCostAtBep,
@@ -101,6 +113,17 @@ export function validateBepInput(input: BepRawInput): BepValidation {
       price.value === variable.value
         ? 'BEP tidak dapat dicapai: biaya variabel sama dengan harga jual, jadi setiap penjualan tidak menyisakan uang untuk menutup biaya tetap. Naikkan harga jual atau turunkan biaya variabel.'
         : 'BEP tidak dapat dicapai: biaya variabel lebih besar dari harga jual, jadi setiap produk yang terjual justru menambah rugi. Naikkan harga jual atau turunkan biaya variabel.'
+  }
+
+  if (
+    Object.keys(errors).length === 0 &&
+    fixed.status === 'ok' &&
+    price.status === 'ok' &&
+    variable.status === 'ok' &&
+    Math.ceil(fixed.value / (price.value - variable.value)) * price.value > MAX_RESULT
+  ) {
+    errors.variableCost =
+      'Hasilnya terlalu besar untuk dihitung akurat (omzet BEP di atas Rp10.000 triliun). Selisih harga jual dan biaya variabel terlalu kecil dibanding biaya tetap. Periksa kembali angkanya.'
   }
 
   if (Object.keys(errors).length > 0 || fixed.status !== 'ok' || price.status !== 'ok' || variable.status !== 'ok') {

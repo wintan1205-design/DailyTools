@@ -16,6 +16,25 @@ describe('calculateBep', () => {
     expect(r.bepRevenue).toBe(2_500_000)
     expect(r.totalCostAtBep).toBe(2_500_000)
     expect(r.surplusAtBep).toBe(0)
+    expect(r.bepUnitsExact).toBe(50)
+    expect(r.bepRevenueExact).toBe(2_500_000)
+  })
+
+  it('membedakan BEP teoritis (pecahan) dan omzet pada unit minimum setelah dibulatkan ke atas', () => {
+    const r = calculateBep(5_000_000, 25_000, 10_000)
+    expect(r.bepUnitsExact).toBe(333.33)
+    expect(r.bepRevenueExact).toBe(8_333_333.33)
+    expect(r.bepUnits).toBe(334)
+    expect(r.bepRevenue).toBe(8_350_000)
+    expect(r.bepRevenue).toBeGreaterThan(r.bepRevenueExact)
+    // Omzet BEP teoritis tepat sama dengan total biaya pada titik itu (pendapatan = biaya).
+    expect(r.bepRevenueExact).toBeCloseTo(5_000_000 + (5_000_000 / 15_000) * 10_000, 1)
+    for (const [f, p, v] of [[7, 10, 3], [123_457, 999, 1], [1_000_000, 50_000, 30_000]]) {
+      const x = calculateBep(f, p, v)
+      expect(x.bepUnits).toBeGreaterThanOrEqual(x.bepUnitsExact)
+      expect(x.bepUnits - x.bepUnitsExact).toBeLessThan(1)
+      expect(x.bepRevenue).toBeGreaterThanOrEqual(x.bepRevenueExact)
+    }
   })
 
   it.each([
@@ -169,6 +188,15 @@ describe('validateBepInput', () => {
       expect(r.errors.price).toMatch(/terlalu besar/)
       expect(r.errors.variableCost).toMatch(/terlalu besar/)
     }
+  })
+
+  it('menolak kombinasi yang membuat omzet BEP di atas Rp10.000 triliun (agar tetap presisi)', () => {
+    const r = validateBepInput({ fixedCost: '999.999.999.999', price: '1.000.000.000.000', variableCost: '999.999.999.998' })
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.errors.variableCost).toMatch(/terlalu besar untuk dihitung akurat/)
+    // tepat di batas masih diterima: 10 unit × Rp1 triliun = Rp10.000 triliun
+    expect(validateBepInput({ fixedCost: '1.000.000.000.000', price: '1.000.000.000.000', variableCost: '900.000.000.000' }).ok).toBe(true)
+    expect(validateBepInput({ fixedCost: '1.000.000.000.000', price: '1.000.000.000.000', variableCost: '900.000.000.001' }).ok).toBe(false)
   })
 
   it('setiap input yang lolos validasi menghasilkan angka terbatas (tanpa NaN/Infinity)', () => {

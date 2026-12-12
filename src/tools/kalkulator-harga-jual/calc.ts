@@ -15,6 +15,8 @@ import { parseDecimalInput, parseRupiahInput, roundTo } from '@/lib/format'
 export const MAX_AMOUNT = 1_000_000_000_000
 /** Target margin tertinggi yang diterima: harus di bawah 100%. */
 export const MAX_MARGIN_EXCLUSIVE = 100
+/** Batas harga jual hasil: Rp10.000 triliun, agar angka tetap presisi. */
+export const MAX_RESULT = 10_000_000_000_000
 
 export interface SellingPriceResult {
   hpp: number
@@ -39,7 +41,9 @@ export function calculateSellingPrice(hpp: number, targetMargin: number): Sellin
   if (!(targetMargin > 0 && targetMargin < MAX_MARGIN_EXCLUSIVE)) {
     throw new RangeError('Target margin harus lebih dari 0% dan kurang dari 100%.')
   }
-  const rawPrice = hpp / (1 - targetMargin / 100)
+  // Rumus tetap HPP / (1 − margin/100). Penyebut dibulatkan 12 desimal untuk membuang
+  // galat biner (1 − 0,998 = 0,0020000000000000018 di komputer), tanpa mengubah hasil normal.
+  const rawPrice = hpp / roundTo(1 - targetMargin / 100, 12)
   const price = roundTo(rawPrice, 2)
   const profit = roundTo(price - hpp, 2)
   return {
@@ -86,6 +90,15 @@ export function validateSellingPriceInput(input: SellingPriceRawInput): SellingP
   else if (margin.value === 0) errors.margin = 'Target margin harus lebih dari 0%. Margin 0% berarti harga jual sama dengan HPP.'
   else if (margin.value >= MAX_MARGIN_EXCLUSIVE)
     errors.margin = 'Target margin harus kurang dari 100%. Margin dihitung dari harga jual, jadi tidak mungkin mencapai 100%.'
+
+  if (
+    Object.keys(errors).length === 0 &&
+    hpp.status === 'ok' &&
+    margin.status === 'ok' &&
+    hpp.value / roundTo(1 - margin.value / 100, 12) > MAX_RESULT
+  ) {
+    errors.margin = 'Hasilnya terlalu besar untuk dihitung akurat (harga jual di atas Rp10.000 triliun). Coba target margin yang lebih kecil.'
+  }
 
   if (Object.keys(errors).length > 0 || hpp.status !== 'ok' || margin.status !== 'ok') return { ok: false, errors }
   return { ok: true, hpp: hpp.value, margin: margin.value }

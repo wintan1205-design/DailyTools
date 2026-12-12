@@ -54,6 +54,12 @@ describe('calculateSellingPrice', () => {
     expect(high.margin).toBe(99.9)
   })
 
+  it('angka sangat besar tetap presisi (tanpa galat desimal komputer)', () => {
+    expect(calculateSellingPrice(1_000_000_000_000, 90).price).toBe(10_000_000_000_000)
+    expect(calculateSellingPrice(1_000_000_000_000, 90).profit).toBe(9_000_000_000_000)
+    expect(calculateSellingPrice(1_000_000_000_000, 99.8).price).toBeCloseTo(500_000_000_000_000, -1)
+  })
+
   it('pembulatan praktis ke atas ke ratusan tidak pernah di bawah harga hitungan', () => {
     for (const [h, m] of [[100_000, 30], [10_000, 12.5], [999, 33], [100_000, 50]]) {
       const r = calculateSellingPrice(h, m)
@@ -144,6 +150,14 @@ describe('validateSellingPriceInput', () => {
       expect(r.ok).toBe(false)
       if (!r.ok) expect(r.errors.margin).toMatch(/kurang dari 100%/)
     }
+  })
+
+  it('menolak kombinasi yang membuat harga jual di atas Rp10.000 triliun (agar tetap presisi)', () => {
+    const r = validateSellingPriceInput({ hpp: '1.000.000.000.000', margin: '99,99' })
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.errors.margin).toMatch(/terlalu besar untuk dihitung akurat/)
+    expect(validateSellingPriceInput({ hpp: '1.000.000.000.000', margin: '90' }).ok).toBe(true)
+    expect(validateSellingPriceInput({ hpp: '1.000.000.000.000', margin: '90,01' }).ok).toBe(false)
   })
 
   it('menolak HPP di atas Rp1 triliun', () => {

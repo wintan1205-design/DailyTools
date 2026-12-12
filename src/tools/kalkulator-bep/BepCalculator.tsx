@@ -59,26 +59,33 @@ export function BepCalculator() {
     const fixed = formatRupiah(result.fixedCost)
     const price = formatRupiah(result.price)
     const variable = formatRupiah(result.variableCost)
+    const exactUnits = `${formatNumber(result.bepUnitsExact)} unit`
+    const exactRevenue = formatRupiah(result.bepRevenueExact)
+    const rounded = result.bepUnits !== result.bepUnitsExact
     rows = [
-      { label: 'BEP (jumlah produk)', value: units, primary: true },
-      { label: 'BEP Rupiah (omzet)', value: revenue },
+      { label: 'Produk minimum agar impas', value: units, primary: true },
+      { label: `Omzet minimum (${units})`, value: revenue },
+      { label: 'BEP teoritis (unit)', value: exactUnits },
+      { label: 'BEP teoritis (omzet)', value: exactRevenue },
       { label: 'Margin kontribusi', value: contribution },
       { label: 'Biaya tetap', value: fixed },
     ]
     explanation =
       `Setiap produk yang terjual menyumbang ${contribution} (${price} − ${variable}) untuk menutup biaya tetap ${fixed}. ` +
-      `Kamu perlu menjual minimal ${units} dengan omzet ${revenue} agar impas. Penjualan setelah itu mulai menghasilkan untung.` +
-      (result.surplusAtBep > 0
-        ? ` Karena jumlah produk dibulatkan ke atas, pada titik ini sudah ada sisa untung kecil ${formatRupiah(result.surplusAtBep)}.`
-        : '')
+      (rounded
+        ? `Secara teori, titik impas tepat ada di ${exactUnits} dengan omzet ${exactRevenue}. Karena produk tidak bisa dijual pecahan, ` +
+          `dibulatkan ke atas menjadi ${units}, sehingga omzet minimumnya ${revenue} dan sudah ada sisa untung kecil ${formatRupiah(result.surplusAtBep)}.`
+        : `Titik impas tepat di ${units} dengan omzet ${revenue}, jadi BEP teoritis dan omzet minimum sama (tidak perlu pembulatan).`) +
+      ' Penjualan setelah itu mulai menghasilkan untung.'
     shareText = [
       'Hasil Kalkulator BEP',
       `Biaya tetap: ${fixed}`,
       `Harga jual per produk: ${price}`,
       `Biaya variabel per produk: ${variable}`,
       `Margin kontribusi: ${contribution}`,
-      `BEP: ${units}`,
-      `BEP Rupiah: ${revenue}`,
+      `BEP teoritis: ${exactUnits} (omzet ${exactRevenue})`,
+      `Produk minimum agar impas (dibulatkan ke atas): ${units}`,
+      `Omzet minimum: ${revenue}`,
       '',
       `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-bep')}`,
     ].join('\n')

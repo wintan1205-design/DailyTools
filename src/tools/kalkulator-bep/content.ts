@@ -29,8 +29,10 @@ export const bepContent: ToolPageContent = {
       description: 'Biaya tetap Rp5.000.000, harga jual Rp25.000, biaya variabel Rp10.000 per produk.',
       rows: [
         { label: 'Margin kontribusi (25.000 − 10.000)', value: 'Rp15.000' },
-        { label: '5.000.000 ÷ 15.000 = 333,33, dibulatkan ke atas', value: '334 unit', strong: true },
-        { label: 'BEP Rupiah (334 × 25.000)', value: 'Rp8.350.000' },
+        { label: 'BEP teoritis (5.000.000 ÷ 15.000)', value: '333,33 unit' },
+        { label: 'Omzet BEP teoritis (333,33 × 25.000)', value: 'Rp8.333.333,33' },
+        { label: 'Produk minimum, dibulatkan ke atas', value: '334 unit', strong: true },
+        { label: 'Omzet minimum (334 × 25.000)', value: 'Rp8.350.000' },
       ],
     },
     {
@@ -47,13 +49,15 @@ export const bepContent: ToolPageContent = {
     title: 'Apa itu BEP dan bagaimana rumusnya',
     formula: [
       'Margin kontribusi = Harga jual − Biaya variabel',
-      'BEP unit = Biaya tetap ÷ Margin kontribusi (dibulatkan ke atas)',
-      'BEP Rupiah = BEP unit × Harga jual',
+      'BEP teoritis = Biaya tetap ÷ Margin kontribusi (boleh pecahan)',
+      'BEP unit (produk minimum) = BEP teoritis dibulatkan ke atas',
+      'BEP Rupiah (omzet minimum) = BEP unit × Harga jual',
     ],
     paragraphs: [
       'BEP (Break Even Point) atau titik impas adalah kondisi saat total pendapatan sama dengan total biaya. Pada titik ini usaha tidak untung dan tidak rugi. Setiap produk yang terjual setelah BEP mulai menghasilkan keuntungan.',
       'Margin kontribusi adalah sisa uang dari setiap penjualan setelah dikurangi biaya variabel. Sisa inilah yang dipakai sedikit demi sedikit untuk menutup biaya tetap. Makin besar margin kontribusi, makin cepat titik impas tercapai.',
       'Jumlah produk selalu dibulatkan ke atas karena produk tidak bisa dijual setengah. Jika hasil pembagian 333,33, kamu perlu menjual 334 produk agar benar-benar impas.',
+      'Karena itu kalkulator menampilkan dua angka omzet. BEP teoritis adalah titik tepat saat pendapatan sama dengan total biaya, misalnya 333,33 unit atau Rp8.333.333,33. Omzet minimum adalah omzet dari jumlah produk yang sudah dibulatkan, misalnya 334 unit atau Rp8.350.000. Omzet minimum bisa sedikit lebih besar dari BEP teoritis, dan selisihnya adalah untung kecil akibat pembulatan.',
       'Harga jual harus lebih besar dari biaya variabel. Jika sama atau lebih kecil, setiap penjualan tidak menyisakan uang untuk biaya tetap, sehingga titik impas tidak pernah tercapai.',
     ],
   },
