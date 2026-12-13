@@ -1,3 +1,4 @@
+import { cn } from '@/lib/cn'
 import { ChevronDown } from 'lucide-react'
 import { TOOL_MAP, type Tool } from '@/data/tools'
 import type { ToolPageContent, ToolTable } from '@/tools/types'
@@ -42,11 +43,12 @@ export function ExamplesSection({ examples }: { examples: ToolPageContent['examp
                 <div key={r.label} className="flex items-baseline justify-between gap-3 text-sm">
                   <dt className="text-slate-600 dark:text-slate-300">{r.label}</dt>
                   <dd
-                    className={
+                    className={cn(
                       r.strong
                         ? 'text-right font-bold text-navy tabular-nums dark:text-white'
-                        : 'text-right font-medium text-ink tabular-nums dark:text-slate-100'
-                    }
+                        : 'text-right font-medium text-ink tabular-nums dark:text-slate-100',
+                      r.code && 'min-w-0 font-mono [overflow-wrap:anywhere]',
+                    )}
                   >
                     {r.value}
                   </dd>
