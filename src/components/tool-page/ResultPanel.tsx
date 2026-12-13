@@ -138,17 +138,18 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
 
       {rows && shareText && (
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" onClick={onCopy} className="flex-1">
+          {/* Jarak dalam tombol lebih rapat + nowrap: "Salin hasil" tetap satu baris di HP kecil saat tombol Bagikan muncul. */}
+          <Button variant="secondary" onClick={onCopy} className="min-w-0 flex-1 gap-1.5 px-3 whitespace-nowrap">
             {copied === 'ok' ? (
-              <Check className="size-[18px] text-emerald-600 dark:text-emerald-400" aria-hidden />
+              <Check className="size-[18px] shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
             ) : (
-              <Copy className="size-[18px]" aria-hidden />
+              <Copy className="size-[18px] shrink-0" aria-hidden />
             )}
             {copied === 'ok' ? 'Tersalin' : copied === 'fail' ? 'Gagal menyalin' : 'Salin hasil'}
           </Button>
           {canShare && (
-            <Button variant="secondary" onClick={onShare} className={cn('flex-1')}>
-              <Share2 className="size-[18px]" aria-hidden />
+            <Button variant="secondary" onClick={onShare} className="min-w-0 flex-1 gap-1.5 px-3 whitespace-nowrap">
+              <Share2 className="size-[18px] shrink-0" aria-hidden />
               Bagikan
             </Button>
           )}

@@ -18,6 +18,14 @@ import { CommissionCalculator } from './kalkulator-komisi/CommissionCalculator'
 import { commissionContent } from './kalkulator-komisi/content'
 import { SalesTargetCalculator } from './kalkulator-target-penjualan/SalesTargetCalculator'
 import { salesTargetContent } from './kalkulator-target-penjualan/content'
+import { InstallmentCalculator } from './kalkulator-cicilan/InstallmentCalculator'
+import { installmentContent } from './kalkulator-cicilan/content'
+import { SavingsCalculator } from './kalkulator-tabungan/SavingsCalculator'
+import { savingsContent } from './kalkulator-tabungan/content'
+import { InterestCalculator } from './kalkulator-bunga/InterestCalculator'
+import { interestContent } from './kalkulator-bunga/content'
+import { SplitBillCalculator } from './split-bill/SplitBillCalculator'
+import { splitBillContent } from './split-bill/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -39,4 +47,8 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: sellingPriceContent, Component: SellingPriceCalculator },
   { content: commissionContent, Component: CommissionCalculator },
   { content: salesTargetContent, Component: SalesTargetCalculator },
+  { content: installmentContent, Component: InstallmentCalculator },
+  { content: savingsContent, Component: SavingsCalculator },
+  { content: interestContent, Component: InterestCalculator },
+  { content: splitBillContent, Component: SplitBillCalculator },
 ]

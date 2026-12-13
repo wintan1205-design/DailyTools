@@ -5,6 +5,7 @@ import {
   formatRupiah,
   formatRupiahTyping,
   parseDecimalInput,
+  parseIntegerInput,
   parseRupiahInput,
   roundTo,
 } from './format'
@@ -76,5 +77,23 @@ describe('formatRupiahTyping', () => {
     expect(formatRupiahTyping('Rp 2.000')).toBe('2.000')
     expect(formatRupiahTyping('')).toBe('')
     expect(formatRupiahTyping('-5000')).toBe('-5.000')
+  })
+})
+
+describe('parseIntegerInput', () => {
+  it('membaca bilangan bulat', () => {
+    expect(parseIntegerInput('12')).toEqual({ status: 'ok', value: 12 })
+    expect(parseIntegerInput(' 600 ')).toEqual({ status: 'ok', value: 600 })
+    expect(parseIntegerInput('0')).toEqual({ status: 'ok', value: 0 })
+    expect(parseIntegerInput('-0')).toEqual({ status: 'ok', value: 0 })
+    expect(parseIntegerInput('-3')).toEqual({ status: 'ok', value: -3 })
+  })
+  it('mengenali desimal, kosong, dan tidak sah', () => {
+    expect(parseIntegerInput('')).toEqual({ status: 'empty' })
+    expect(parseIntegerInput('   ')).toEqual({ status: 'empty' })
+    for (const d of ['2,5', '2.5', '12,', ',5', '-1,5']) expect(parseIntegerInput(d).status, d).toBe('decimal')
+    for (const bad of ['abc', '1e3', 'Infinity', 'NaN', '1,2,3', '--1', ',', '99999999999999999999']) {
+      expect(parseIntegerInput(bad).status, bad).toBe('invalid')
+    }
   })
 })
