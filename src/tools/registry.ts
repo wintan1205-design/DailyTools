@@ -60,6 +60,18 @@ import { RemoveExtraSpaces } from './remove-extra-spaces/RemoveExtraSpaces'
 import { removeExtraSpacesContent } from './remove-extra-spaces/content'
 import { LineCounter } from './line-counter/LineCounter'
 import { lineCounterContent } from './line-counter/content'
+import { LengthConverter } from './konversi-panjang/LengthConverter'
+import { lengthContent } from './konversi-panjang/content'
+import { WeightConverter } from './konversi-berat/WeightConverter'
+import { weightContent } from './konversi-berat/content'
+import { TemperatureConverter } from './konversi-suhu/TemperatureConverter'
+import { temperatureContent } from './konversi-suhu/content'
+import { AreaConverter } from './konversi-luas/AreaConverter'
+import { areaContent } from './konversi-luas/content'
+import { VolumeConverter } from './konversi-volume/VolumeConverter'
+import { volumeContent } from './konversi-volume/content'
+import { SpeedConverter } from './konversi-kecepatan/SpeedConverter'
+import { speedContent } from './konversi-kecepatan/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -102,4 +114,10 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: textReverserContent, Component: TextReverser },
   { content: removeExtraSpacesContent, Component: RemoveExtraSpaces },
   { content: lineCounterContent, Component: LineCounter },
+  { content: lengthContent, Component: LengthConverter },
+  { content: weightContent, Component: WeightConverter },
+  { content: temperatureContent, Component: TemperatureConverter },
+  { content: areaContent, Component: AreaConverter },
+  { content: volumeContent, Component: VolumeConverter },
+  { content: speedContent, Component: SpeedConverter },
 ]
