@@ -71,12 +71,12 @@ export const TOOLS: Tool[] = [
   { slug: 'uuid-generator', name: 'UUID Generator', category: 'digital-tools', description: 'Buat UUID versi 4 secara acak untuk kebutuhan aplikasi.', keywords: ['uuid', 'guid', 'id unik'], status: 'coming-soon' },
 
   // ── Unit Converter ──────────────────────────────────────
-  { slug: 'konversi-panjang', name: 'Konversi Panjang', category: 'unit-converter', description: 'Konversi meter, sentimeter, inci, kaki, mil, dan lainnya.', keywords: ['meter', 'cm', 'inci', 'kaki', 'mil', 'km', 'panjang'], status: 'coming-soon' },
-  { slug: 'konversi-berat', name: 'Konversi Berat', category: 'unit-converter', description: 'Konversi kilogram, gram, ons, pon, dan satuan berat lainnya.', keywords: ['kg', 'gram', 'ons', 'pon', 'berat', 'massa'], status: 'coming-soon' },
-  { slug: 'konversi-suhu', name: 'Konversi Suhu', category: 'unit-converter', description: 'Konversi suhu Celsius, Fahrenheit, dan Kelvin.', keywords: ['celsius', 'fahrenheit', 'kelvin', 'suhu'], status: 'coming-soon', recommended: true },
-  { slug: 'konversi-luas', name: 'Konversi Luas', category: 'unit-converter', description: 'Konversi meter persegi, hektare, are, dan satuan luas lainnya.', keywords: ['m2', 'hektare', 'are', 'luas tanah'], status: 'coming-soon' },
-  { slug: 'konversi-volume', name: 'Konversi Volume', category: 'unit-converter', description: 'Konversi liter, mililiter, meter kubik, galon, dan lainnya.', keywords: ['liter', 'ml', 'galon', 'kubik', 'volume'], status: 'coming-soon' },
-  { slug: 'konversi-kecepatan', name: 'Konversi Kecepatan', category: 'unit-converter', description: 'Konversi km/jam, m/detik, mil/jam, dan knot.', keywords: ['km/jam', 'mph', 'knot', 'kecepatan'], status: 'coming-soon' },
+  { slug: 'konversi-panjang', name: 'Konversi Panjang', category: 'unit-converter', description: 'Konversi kilometer, meter, sentimeter, inci, kaki, mil, dan lainnya.', keywords: ['meter', 'cm', 'mm', 'inci', 'inch', 'kaki', 'feet', 'yard', 'mil', 'km', 'panjang', 'jarak'], status: 'available' },
+  { slug: 'konversi-berat', name: 'Konversi Berat', category: 'unit-converter', description: 'Konversi kilogram, gram, ons, kuintal, ton, pound, dan ounce.', keywords: ['kg', 'gram', 'ons', 'kuintal', 'ton', 'pon', 'pound', 'ounce', 'oz', 'berat', 'massa'], status: 'available' },
+  { slug: 'konversi-suhu', name: 'Konversi Suhu', category: 'unit-converter', description: 'Konversi suhu Celsius, Fahrenheit, Kelvin, dan Reamur.', keywords: ['celsius', 'fahrenheit', 'kelvin', 'reamur', 'derajat', 'suhu', 'temperatur'], status: 'available', recommended: true },
+  { slug: 'konversi-luas', name: 'Konversi Luas', category: 'unit-converter', description: 'Konversi meter persegi, hektare, are, acre, dan satuan luas lainnya.', keywords: ['m2', 'meter persegi', 'hektare', 'hektar', 'are', 'acre', 'luas tanah', 'luas'], status: 'available' },
+  { slug: 'konversi-volume', name: 'Konversi Volume', category: 'unit-converter', description: 'Konversi liter, mililiter, meter kubik, cc, galon, dan sendok.', keywords: ['liter', 'ml', 'cc', 'galon', 'kubik', 'm3', 'sendok', 'gelas', 'volume'], status: 'available' },
+  { slug: 'konversi-kecepatan', name: 'Konversi Kecepatan', category: 'unit-converter', description: 'Konversi km/jam, m/detik, mil/jam, knot, dan kaki/detik.', keywords: ['km/jam', 'm/s', 'meter per detik', 'mph', 'knot', 'kecepatan', 'laju'], status: 'available' },
 
   // ── Lifestyle & Productivity ────────────────────────────
   { slug: 'kalkulator-umur', name: 'Kalkulator Umur', category: 'lifestyle', description: 'Hitung umur secara tepat dalam tahun, bulan, dan hari.', keywords: ['umur', 'usia', 'tanggal lahir', 'age'], status: 'coming-soon', recommended: true },

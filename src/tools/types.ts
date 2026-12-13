@@ -18,10 +18,17 @@ export interface ToolPageContent {
   /** Contoh perhitungan dengan angka nyata. */
   examples: ToolExample[]
   /** Penjelasan tambahan, misalnya rumus yang dipakai. */
-  about?: { title: string; paragraphs: string[]; formula?: string[] }
+  about?: { title: string; paragraphs: string[]; formula?: string[]; table?: ToolTable }
   faqs: { question: string; answer: string }[]
   /** Slug tools terkait (boleh yang belum tersedia, otomatis berlabel "Segera hadir"). */
   related: string[]
+}
+
+/** Tabel sederhana di bagian penjelasan, misalnya tabel faktor konversi satuan. */
+export interface ToolTable {
+  caption: string
+  headers: string[]
+  rows: string[][]
 }
 
 export interface ToolExample {

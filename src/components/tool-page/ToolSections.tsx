@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import { TOOL_MAP, type Tool } from '@/data/tools'
-import type { ToolPageContent } from '@/tools/types'
+import type { ToolPageContent, ToolTable } from '@/tools/types'
 import { ToolGrid } from '@/components/tools/ToolGrid'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
@@ -80,7 +80,52 @@ export function AboutSection({ about }: { about: NonNullable<ToolPageContent['ab
           <p key={p}>{p}</p>
         ))}
       </div>
+      {about.table && <InfoTable table={about.table} />}
     </section>
+  )
+}
+
+/** Tabel penjelasan (misalnya faktor konversi). Digulir di dalam kotak jika terlalu lebar untuk HP kecil. */
+function InfoTable({ table }: { table: ToolTable }) {
+  return (
+    <div
+      role="region"
+      aria-label={table.caption}
+      tabIndex={0}
+      className="mt-5 overflow-x-auto rounded-2xl border border-slate-200/90 outline-none focus-visible:ring-4 focus-visible:ring-primary/15 dark:border-white/[0.07]"
+    >
+      <table className="w-full text-left text-sm">
+        <caption className="bg-surface px-3 pt-3.5 sm:px-4 pb-2 text-left font-semibold text-ink dark:bg-night-raised dark:text-white">
+          {table.caption}
+        </caption>
+        <thead className="bg-surface dark:bg-night-raised">
+          <tr>
+            {table.headers.map((h) => (
+              <th key={h} scope="col" className="px-3 py-2.5 font-semibold text-slate-600 sm:px-4 dark:text-slate-300">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-200/80 bg-white dark:divide-white/[0.07] dark:bg-night-card">
+          {table.rows.map((row) => (
+            <tr key={row.join('|')}>
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-3 py-2.5 font-medium text-ink sm:px-4 dark:text-white">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={i} className="px-3 py-2.5 text-slate-600 tabular-nums sm:px-4 dark:text-slate-300">
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
