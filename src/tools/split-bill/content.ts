@@ -47,7 +47,7 @@ export const splitBillContent: ToolPageContent = {
     ],
     paragraphs: [
       'Pada kalkulator ini, persentase pajak dan service charge sama-sama dihitung dari subtotal tagihan awal, lalu dijumlahkan menjadi total akhir. Beberapa tempat menghitung pajak setelah service charge ditambahkan, jadi bandingkan hasilnya dengan total di struk.',
-      'Total akhir dibagi rata untuk semua orang. Karena hasil bagi sering tidak bulat, kalkulator juga memberi saran pembulatan ke atas ke Rp1.000 terdekat agar mudah ditransfer atau dibayar tunai. Pembulatan ke atas memastikan tagihan tetap tertutup.',
+      'Total akhir dibagi rata untuk semua orang. Karena hasil bagi sering tidak bulat, kalkulator juga memberi saran pembulatan ke atas ke Rp1.000 terdekat agar mudah ditransfer atau dibayar tunai. Pembulatan ke atas memastikan tagihan tetap tertutup, tetapi akibatnya jumlah yang dibayar semua orang bisa sedikit lebih besar dari tagihan sebenarnya. Kalkulator menampilkan besar kelebihan ini agar jelas.',
       'Kalkulator ini tidak memakai tarif pajak tertentu. Isi persentase sesuai yang tertulis di struk atau tagihanmu.',
     ],
   },

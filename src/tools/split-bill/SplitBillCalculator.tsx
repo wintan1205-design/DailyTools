@@ -70,11 +70,14 @@ export function SplitBillCalculator() {
       { label: `Service charge (${formatPercent(result.serviceRate)})`, value: formatRupiah(result.service) },
       { label: 'Jumlah orang', value: people },
     ]
+    if (result.roundingSurplus > 0) {
+      rows.splice(2, 0, { label: 'Kelebihan dari pembulatan', value: formatRupiah(result.roundingSurplus) })
+    }
     explanation =
       `Total ${total} dibagi rata untuk ${people}, jadi masing-masing membayar ${per}. ` +
       (result.roundingSurplus > 0
-        ? `Jika semua membayar ${rounded} agar praktis, terkumpul ${formatRupiah(result.roundedCollected)}, ` +
-          `lebih ${formatRupiah(result.roundingSurplus)} dari tagihan. Kelebihan ini bisa untuk tip atau dikembalikan.`
+        ? `Saran pembulatan ${rounded} dibulatkan ke atas ke Rp1.000 terdekat agar praktis, sehingga jumlah yang dibayar sedikit lebih besar dari tagihan sebenarnya: ` +
+          `terkumpul ${formatRupiah(result.roundedCollected)}, lebih ${formatRupiah(result.roundingSurplus)}. Kelebihan ini bisa untuk tip atau dikembalikan.`
         : 'Nominal ini sudah bulat, jadi tidak perlu dibulatkan.')
     shareText = [
       'Hasil Split Bill',
@@ -130,7 +133,7 @@ export function SplitBillCalculator() {
           value={input.people}
           onChange={update('people')}
           error={errors.people}
-          hint="Bilangan bulat, minimal 2 orang."
+          hint="Bilangan bulat, minimal 2 orang. Saran pembulatan ke atas Rp1.000 bisa membuat total bayar sedikit lebih besar dari tagihan."
           placeholder="Contoh: 4"
         />
         <FormActions onReset={onReset} />

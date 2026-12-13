@@ -55,6 +55,7 @@ export const interestContent: ToolPageContent = {
     paragraphs: [
       'Bunga Tunggal hanya dihitung dari modal awal. Besarnya sama setiap tahun, jadi total bunga naik lurus seiring waktu.',
       'Bunga Majemuk dihitung dari modal awal ditambah bunga yang sudah terkumpul di periode sebelumnya. Karena bunga ikut berbunga, pertumbuhannya makin cepat dari waktu ke waktu. Semakin sering dimajemukkan (bulanan dibanding tahunan), hasilnya sedikit lebih besar.',
+      'Periode perhitungan: jangka waktu selalu diubah ke tahun (t), misalnya 18 bulan = 1,5 tahun. Pada bunga majemuk bulanan, bunga per periode adalah bunga tahunan ÷ 12 dan jumlah periodenya 12 × t (sama dengan jumlah bulan). Pada majemuk tahunan, bunga per periode adalah bunga tahunan penuh dan jumlah periodenya t.',
       'Persentase pertumbuhan menunjukkan kenaikan total dari modal awal, yaitu nominal bunga dibagi modal dikali 100%. Hasil kalkulator belum dipotong pajak atau biaya dan menganggap suku bunga tetap selama jangka waktu.',
     ],
   },

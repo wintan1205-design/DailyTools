@@ -85,7 +85,8 @@ export function SavingsCalculator() {
       (result.annualRate === 0
         ? 'Tanpa bunga, saldo akhir sama dengan total yang disetor.'
         : `Dengan bunga ${formatPercent(result.annualRate)} per tahun yang dimajemukkan tiap bulan, uangmu bertambah ${interest}. `) +
-      (result.annualRate === 0 ? '' : 'Estimasi ini belum dipotong pajak bunga dan biaya admin bank.')
+      'Asumsi: setoran masuk di akhir setiap bulan, jadi setoran bulan terakhir belum sempat berbunga.' +
+      (result.annualRate === 0 ? '' : ' Estimasi ini belum dipotong pajak bunga dan biaya admin bank.')
     shareText = [
       'Hasil Kalkulator Tabungan',
       `Saldo awal: ${formatRupiah(result.initial)}`,
@@ -119,7 +120,7 @@ export function SavingsCalculator() {
           value={input.deposit}
           onChange={update('deposit')}
           error={errors.deposit}
-          hint="Disetor setiap akhir bulan. Boleh 0 jika hanya ingin melihat pertumbuhan saldo awal."
+          hint="Dianggap disetor di akhir setiap bulan. Boleh 0 jika hanya ingin melihat pertumbuhan saldo awal."
           placeholder="Contoh: 1.000.000"
         />
         <PercentInput
@@ -128,7 +129,7 @@ export function SavingsCalculator() {
           value={input.rate}
           onChange={update('rate')}
           error={errors.rate}
-          hint="0% sampai 100%. Isi 0 jika tabungan tanpa bunga."
+          hint="0% sampai 100%. Bunga dimajemukkan setiap bulan (bunga tahunan ÷ 12 per bulan). Isi 0 jika tanpa bunga."
           placeholder="Contoh: 6"
         />
         <IntegerInput

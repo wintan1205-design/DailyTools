@@ -23,6 +23,13 @@ const METHOD_OPTIONS = [
   { value: 'anuitas' as const, label: 'Efektif (Anuitas)', description: 'Bunga dari sisa pokok' },
 ]
 
+/** Penjelasan singkat metode yang sedang dipilih, tampil di bawah pilihan. */
+const METHOD_HINT: Record<InstallmentMethod, string> = {
+  flat: 'Flat: bunga dihitung tetap dari pokok awal, jadi besar bunga sama setiap bulan walaupun utang berkurang. Umum untuk kredit kendaraan dan barang.',
+  anuitas:
+    'Efektif (Anuitas): cicilan tetap setiap bulan, tetapi bunga dihitung dari sisa pokok, jadi porsi bunga makin kecil dan porsi pokok makin besar. Umum untuk KPR dan kredit bank.',
+}
+
 export function InstallmentCalculator() {
   const [input, setInput] = useState<InstallmentInput>(EMPTY)
   const [method, setMethod] = useState<InstallmentMethod>('flat')
@@ -142,7 +149,14 @@ export function InstallmentCalculator() {
           hint="Lama pinjaman dalam bulan, bilangan bulat 1–600. Contoh: 2 tahun = 24."
           placeholder="Contoh: 12"
         />
-        <OptionGroup name="cicilan-metode" legend="Metode perhitungan bunga" value={method} options={METHOD_OPTIONS} onChange={setMethod} />
+        <OptionGroup
+          name="cicilan-metode"
+          legend="Metode perhitungan bunga"
+          value={method}
+          options={METHOD_OPTIONS}
+          onChange={setMethod}
+          hint={METHOD_HINT[method]}
+        />
         <FormActions onReset={onReset} />
       </form>
 

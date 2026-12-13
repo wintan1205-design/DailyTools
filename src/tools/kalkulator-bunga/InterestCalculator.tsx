@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { absoluteUrl } from '@/config/site'
-import { formatPercent, formatRupiah } from '@/lib/format'
+import { formatNumber, formatPercent, formatRupiah } from '@/lib/format'
 import { FormActions } from '@/components/tool-page/form/FormActions'
 import { IntegerInput } from '@/components/tool-page/form/IntegerInput'
 import { MoneyInput } from '@/components/tool-page/form/MoneyInput'
@@ -118,14 +118,21 @@ export function InterestCalculator() {
       { label: 'Modal pokok', value: principal },
       { label: 'Jenis bunga', value: typeLabel },
     ]
+    const years = formatNumber(result.months / 12, 2)
+    const periods =
+      result.type === 'majemuk'
+        ? result.compounding === 'bulanan'
+          ? `${formatNumber(result.months, 0)} periode bulanan dengan bunga ${formatPercent(result.annualRate / 12, 4)} per bulan`
+          : `${years} periode tahunan dengan bunga ${formatPercent(result.annualRate)} per tahun`
+        : ''
     explanation =
       result.annualRate === 0
         ? `Dengan bunga 0%, modal ${principal} tidak bertambah selama ${term}.`
         : result.type === 'tunggal'
           ? `Bunga Tunggal: bunga ${formatPercent(result.annualRate)} per tahun hanya dihitung dari modal awal ${principal}, ` +
-            `jadi selama ${term} modal bertambah ${interest} (${growth}).`
+            `jadi selama ${term} (${years} tahun × ${formatPercent(result.annualRate)}) modal bertambah ${interest} (${growth}).`
           : `Bunga Majemuk ${COMPOUNDING_LABEL[result.compounding ?? 'tahunan'].toLowerCase()}: setiap periode, bunga ditambahkan ke modal lalu ikut berbunga. ` +
-            `Selama ${term}, ${principal} tumbuh menjadi ${final} (naik ${growth}). Hasil belum dipotong pajak atau biaya.`
+            `Selama ${term} dihitung ${periods}, sehingga ${principal} tumbuh menjadi ${final} (naik ${growth}). Hasil belum dipotong pajak atau biaya.`
     shareText = [
       'Hasil Kalkulator Bunga',
       `Modal pokok: ${principal}`,
@@ -169,7 +176,11 @@ export function InterestCalculator() {
           value={input.term}
           onChange={update('term')}
           error={errors.term}
-          hint={unit === 'tahun' ? 'Bilangan bulat 1–50 tahun.' : 'Bilangan bulat 1–600 bulan.'}
+          hint={
+            unit === 'tahun'
+              ? 'Bilangan bulat 1–50 tahun.'
+              : 'Bilangan bulat 1–600 bulan. Bunga tetap dihitung per tahun, misalnya 18 bulan = 1,5 tahun.'
+          }
           placeholder={unit === 'tahun' ? 'Contoh: 2' : 'Contoh: 18'}
         />
         <OptionGroup name="bunga-satuan" legend="Satuan jangka waktu" value={unit} options={UNIT_OPTIONS} onChange={changeUnit} />
@@ -181,7 +192,11 @@ export function InterestCalculator() {
             value={compounding}
             options={COMPOUNDING_OPTIONS}
             onChange={changeCompounding}
-            hint="Seberapa sering bunga ditambahkan ke modal."
+            hint={
+              compounding === 'bulanan'
+                ? 'Bunga ditambahkan ke modal setiap bulan (12 kali setahun), masing-masing sebesar bunga tahunan ÷ 12.'
+                : 'Bunga ditambahkan ke modal setahun sekali, sebesar bunga tahunan penuh.'
+            }
           />
         )}
         <FormActions onReset={onReset} />
