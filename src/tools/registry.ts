@@ -34,6 +34,20 @@ import { PriceIncreaseCalculator } from './kalkulator-kenaikan-harga/PriceIncrea
 import { priceIncreaseContent } from './kalkulator-kenaikan-harga/content'
 import { PriceComparisonCalculator } from './kalkulator-perbandingan-harga/PriceComparisonCalculator'
 import { priceComparisonContent } from './kalkulator-perbandingan-harga/content'
+import { GpaCalculator } from './kalkulator-ipk/GpaCalculator'
+import { gpaContent } from './kalkulator-ipk/content'
+import { SemesterGpaCalculator } from './kalkulator-ips/SemesterGpaCalculator'
+import { semesterGpaContent } from './kalkulator-ips/content'
+import { FinalScoreCalculator } from './kalkulator-nilai-akhir/FinalScoreCalculator'
+import { finalScoreContent } from './kalkulator-nilai-akhir/content'
+import { AverageCalculator } from './kalkulator-rata-rata/AverageCalculator'
+import { averageContent } from './kalkulator-rata-rata/content'
+import { ScorePercentageCalculator } from './kalkulator-persentase-nilai/ScorePercentageCalculator'
+import { scorePercentageContent } from './kalkulator-persentase-nilai/content'
+import { GradeConversionCalculator } from './kalkulator-konversi-nilai/GradeConversionCalculator'
+import { gradeConversionContent } from './kalkulator-konversi-nilai/content'
+import { WordCounter } from './word-counter/WordCounter'
+import { wordCounterContent } from './word-counter/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -63,4 +77,11 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: tipContent, Component: TipCalculator },
   { content: priceIncreaseContent, Component: PriceIncreaseCalculator },
   { content: priceComparisonContent, Component: PriceComparisonCalculator },
+  { content: gpaContent, Component: GpaCalculator },
+  { content: semesterGpaContent, Component: SemesterGpaCalculator },
+  { content: finalScoreContent, Component: FinalScoreCalculator },
+  { content: averageContent, Component: AverageCalculator },
+  { content: scorePercentageContent, Component: ScorePercentageCalculator },
+  { content: gradeConversionContent, Component: GradeConversionCalculator },
+  { content: wordCounterContent, Component: WordCounter },
 ]
