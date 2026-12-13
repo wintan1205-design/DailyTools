@@ -81,7 +81,7 @@ export function DiscountCalculator() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:gap-8">
+    <div className="grid gap-5 lg:grid-cols-2 lg:gap-8 [&>*]:min-w-0">
       <form onSubmit={onSubmit} noValidate className="space-y-5" aria-label="Form kalkulator diskon">
         <MoneyInput
           id="diskon-price"
@@ -101,6 +101,7 @@ export function DiscountCalculator() {
           hint="Antara 0 dan 100. Boleh desimal, contoh: 12,5."
           placeholder="Contoh: 20"
           presets={PRESETS}
+          compactPresets
         />
         <FormActions onReset={onReset} />
       </form>

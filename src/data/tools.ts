@@ -63,12 +63,12 @@ export const TOOLS: Tool[] = [
   { slug: 'line-counter', name: 'Line Counter', category: 'text-tools', description: 'Hitung jumlah baris dalam teks, termasuk baris kosong.', keywords: ['hitung baris', 'jumlah baris', 'line count', 'baris kosong', 'jumlah data'], status: 'available' },
 
   // ── Digital Tools ───────────────────────────────────────
-  { slug: 'qr-code-generator', name: 'QR Code Generator', category: 'digital-tools', description: 'Buat QR code dari link atau teks dan unduh gambarnya.', keywords: ['qr', 'qr code', 'kode qr', 'barcode'], status: 'coming-soon', popular: true },
-  { slug: 'password-generator', name: 'Password Generator', category: 'digital-tools', description: 'Buat password acak yang kuat langsung di perangkatmu.', keywords: ['password', 'kata sandi', 'sandi acak', 'keamanan'], status: 'coming-soon', popular: true },
-  { slug: 'barcode-generator', name: 'Barcode Generator', category: 'digital-tools', description: 'Buat barcode untuk produk atau inventaris.', keywords: ['barcode', 'kode batang', 'produk'], status: 'coming-soon' },
-  { slug: 'url-encoder', name: 'URL Encoder', category: 'digital-tools', description: 'Encode dan decode teks agar aman dipakai di URL.', keywords: ['url encode', 'url decode', 'percent encoding'], status: 'coming-soon' },
-  { slug: 'base64-converter', name: 'Base64 Converter', category: 'digital-tools', description: 'Ubah teks ke format Base64 dan sebaliknya.', keywords: ['base64', 'encode', 'decode'], status: 'coming-soon' },
-  { slug: 'uuid-generator', name: 'UUID Generator', category: 'digital-tools', description: 'Buat UUID versi 4 secara acak untuk kebutuhan aplikasi.', keywords: ['uuid', 'guid', 'id unik'], status: 'coming-soon' },
+  { slug: 'qr-code-generator', name: 'QR Code Generator', category: 'digital-tools', description: 'Buat QR code dari link atau teks dan unduh gambarnya.', keywords: ['qr', 'qr code', 'kode qr', 'barcode'], status: 'available', popular: true },
+  { slug: 'password-generator', name: 'Password Generator', category: 'digital-tools', description: 'Buat password acak yang kuat langsung di perangkatmu.', keywords: ['password', 'kata sandi', 'sandi acak', 'keamanan'], status: 'available', popular: true },
+  { slug: 'barcode-generator', name: 'Barcode Generator', category: 'digital-tools', description: 'Buat barcode untuk produk atau inventaris.', keywords: ['barcode', 'kode batang', 'produk'], status: 'available' },
+  { slug: 'url-encoder', name: 'URL Encoder', category: 'digital-tools', description: 'Encode dan decode teks agar aman dipakai di URL.', keywords: ['url encode', 'url decode', 'percent encoding'], status: 'available' },
+  { slug: 'base64-converter', name: 'Base64 Converter', category: 'digital-tools', description: 'Ubah teks ke format Base64 dan sebaliknya.', keywords: ['base64', 'encode', 'decode'], status: 'available' },
+  { slug: 'uuid-generator', name: 'UUID Generator', category: 'digital-tools', description: 'Buat UUID versi 4 secara acak untuk kebutuhan aplikasi.', keywords: ['uuid', 'guid', 'id unik'], status: 'available' },
 
   // ── Unit Converter ──────────────────────────────────────
   { slug: 'konversi-panjang', name: 'Konversi Panjang', category: 'unit-converter', description: 'Konversi kilometer, meter, sentimeter, inci, kaki, mil, dan lainnya.', keywords: ['meter', 'cm', 'mm', 'inci', 'inch', 'kaki', 'feet', 'yard', 'mil', 'km', 'panjang', 'jarak'], status: 'available' },

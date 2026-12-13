@@ -72,6 +72,18 @@ import { VolumeConverter } from './konversi-volume/VolumeConverter'
 import { volumeContent } from './konversi-volume/content'
 import { SpeedConverter } from './konversi-kecepatan/SpeedConverter'
 import { speedContent } from './konversi-kecepatan/content'
+import { QrCodeGenerator } from './qr-code-generator/QrCodeGenerator'
+import { qrCodeContent } from './qr-code-generator/content'
+import { PasswordGenerator } from './password-generator/PasswordGenerator'
+import { passwordContent } from './password-generator/content'
+import { BarcodeGenerator } from './barcode-generator/BarcodeGenerator'
+import { barcodeContent } from './barcode-generator/content'
+import { UrlEncoder } from './url-encoder/UrlEncoder'
+import { urlEncoderContent } from './url-encoder/content'
+import { Base64Converter } from './base64-converter/Base64Converter'
+import { base64Content } from './base64-converter/content'
+import { UuidGenerator } from './uuid-generator/UuidGenerator'
+import { uuidContent } from './uuid-generator/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -120,4 +132,10 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: areaContent, Component: AreaConverter },
   { content: volumeContent, Component: VolumeConverter },
   { content: speedContent, Component: SpeedConverter },
+  { content: qrCodeContent, Component: QrCodeGenerator },
+  { content: passwordContent, Component: PasswordGenerator },
+  { content: barcodeContent, Component: BarcodeGenerator },
+  { content: urlEncoderContent, Component: UrlEncoder },
+  { content: base64Content, Component: Base64Converter },
+  { content: uuidContent, Component: UuidGenerator },
 ]

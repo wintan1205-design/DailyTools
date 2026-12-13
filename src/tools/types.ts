@@ -34,7 +34,8 @@ export interface ToolTable {
 export interface ToolExample {
   title: string
   description: string
-  rows: { label: string; value: string; strong?: boolean }[]
+  /** code: nilai berupa kode panjang tanpa spasi (URL, Base64, UUID), huruf monospace dan boleh dipotong agar tidak melebar di HP. */
+  rows: { label: string; value: string; strong?: boolean; code?: boolean }[]
 }
 
 /** Satu halaman tools yang sudah berfungsi: isi + komponen kalkulatornya. */

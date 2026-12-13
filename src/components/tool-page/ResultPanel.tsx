@@ -17,6 +17,11 @@ export interface ResultOutput {
   text: string
   /** Pesan jika teks hasil kosong. */
   emptyText?: string
+  /**
+   * true untuk kode/string tanpa spasi (password, Base64, URL, UUID): huruf monospace dan
+   * boleh dipotong di karakter mana pun agar tidak meluber keluar kotak di layar 320px.
+   */
+  code?: boolean
 }
 
 interface Props {
@@ -36,13 +41,17 @@ interface Props {
   revealSignal?: number
   /** Teks hasil, tampil di atas angka-angka ringkasan (opsional). */
   output?: ResultOutput
+  /** Isi tambahan di atas angka ringkasan, misalnya gambar QR Code atau barcode. */
+  media?: ReactNode
+  /** false menyembunyikan tombol Bagikan (misalnya untuk password). Bawaan: true. */
+  allowShare?: boolean
 }
 
 /**
  * Area hasil: menampilkan angka hasil, penjelasan, tombol salin, dan tombol bagikan.
  * Tombol bagikan hanya muncul jika browser mendukung (misalnya Safari iPhone).
  */
-export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyText, revealSignal, output }: Props) {
+export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyText, revealSignal, output, media, allowShare = true }: Props) {
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
   const [canShare, setCanShare] = useState(false)
   const timer = useRef<number | undefined>(undefined)
@@ -105,6 +114,7 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
           </div>
         ) : (
           <div className="animate-fade-up">
+            {media && <div className="mt-3">{media}</div>}
             {output && (
               <div className="mt-3">
                 <p id="hasil-teks-label" className="text-sm text-slate-600 dark:text-slate-300">
@@ -115,7 +125,10 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
                   role="region"
                   aria-labelledby="hasil-teks-label"
                   tabIndex={0}
-                  className="mt-1.5 max-h-80 overflow-auto rounded-xl border border-slate-200 bg-white p-3.5 text-[15px] leading-relaxed break-words whitespace-pre-wrap text-ink outline-none focus-visible:ring-4 focus-visible:ring-primary/15 dark:border-white/10 dark:bg-night-card dark:text-white"
+                  className={cn(
+                    'mt-1.5 max-h-80 overflow-auto rounded-xl border border-slate-200 bg-white p-3.5 text-[15px] leading-relaxed whitespace-pre-wrap text-ink outline-none focus-visible:ring-4 focus-visible:ring-primary/15 dark:border-white/10 dark:bg-night-card dark:text-white',
+                    output.code ? 'font-mono [overflow-wrap:anywhere] break-all' : 'break-words',
+                  )}
                 >
                   {output.text === '' ? (
                     <span className="text-slate-500 italic dark:text-slate-400">{output.emptyText ?? 'Teks hasil kosong.'}</span>
@@ -177,7 +190,7 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
             )}
             {copied === 'ok' ? 'Tersalin' : copied === 'fail' ? 'Gagal menyalin' : 'Salin hasil'}
           </Button>
-          {canShare && (
+          {canShare && allowShare && (
             <Button variant="secondary" onClick={onShare} className="min-w-0 flex-1 gap-1.5 px-3 whitespace-nowrap">
               <Share2 className="size-[18px] shrink-0" aria-hidden />
               Bagikan

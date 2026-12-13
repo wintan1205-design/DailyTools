@@ -180,7 +180,7 @@ export function PercentageCalculator() {
   )
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:gap-8">
+    <div className="grid gap-5 lg:grid-cols-2 lg:gap-8 [&>*]:min-w-0">
       <form onSubmit={onSubmit} noValidate className="space-y-5" aria-label="Form kalkulator persentase">
         <fieldset>
           <legend className="mb-1.5 block text-sm font-semibold text-ink dark:text-slate-100">Pilih perhitungan</legend>
@@ -231,6 +231,7 @@ export function PercentageCalculator() {
               hint="Boleh desimal (12,5) dan boleh lebih dari 100."
               placeholder="Contoh: 20"
               presets={PRESETS}
+              compactPresets
             />
             {money('value', 'Dari nilai', 'Nilai yang ingin diambil persentasenya.', 'Contoh: 150.000')}
           </>

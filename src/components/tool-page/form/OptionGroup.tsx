@@ -15,6 +15,8 @@ interface Props<T extends string> {
   options: Option<T>[]
   onChange: (value: T) => void
   hint?: string
+  /** Jarak dalam lebih rapat dan label tidak terpotong, untuk 3 pilihan berlabel panjang di layar 320px. */
+  compact?: boolean
 }
 
 /**
@@ -22,7 +24,7 @@ interface Props<T extends string> {
  * misalnya metode Flat / Efektif atau satuan Bulan / Tahun.
  * Gaya mengikuti pemilih mode di Kalkulator Persentase.
  */
-export function OptionGroup<T extends string>({ name, legend, value, options, onChange, hint }: Props<T>) {
+export function OptionGroup<T extends string>({ name, legend, value, options, onChange, hint, compact }: Props<T>) {
   return (
     <fieldset>
       <legend className="mb-1.5 block text-sm font-semibold text-ink dark:text-slate-100">{legend}</legend>
@@ -33,7 +35,8 @@ export function OptionGroup<T extends string>({ name, legend, value, options, on
             <label
               key={o.value}
               className={cn(
-                'flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border px-3 py-2 text-center transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15',
+                'flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border py-2 text-center transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15',
+                compact ? 'px-1.5' : 'px-3',
                 active
                   ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy'
                   : 'border-slate-200 bg-white text-ink hover:border-slate-300 dark:border-white/10 dark:bg-night-raised dark:text-slate-100',
@@ -47,7 +50,7 @@ export function OptionGroup<T extends string>({ name, legend, value, options, on
                 onChange={() => onChange(o.value)}
                 className="sr-only"
               />
-              <span className="text-[15px] font-semibold">{o.label}</span>
+              <span className={cn('font-semibold', compact ? 'text-sm whitespace-nowrap' : 'text-[15px]')}>{o.label}</span>
               {o.description && (
                 <span
                   className={cn(
