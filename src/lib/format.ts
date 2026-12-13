@@ -94,3 +94,27 @@ export function formatRupiahTyping(raw: string): string {
   const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
   return negative ? `-${grouped}` : grouped
 }
+
+/**
+ * Hasil membaca input bilangan bulat (tenor, jangka waktu, jumlah orang).
+ * `decimal` dipisahkan dari `invalid` agar angka seperti "2,5" bisa ditolak
+ * dengan pesan yang jelas, bukan diam-diam berubah menjadi 25.
+ */
+export type ParsedInteger = ParsedNumber | { status: 'decimal' }
+
+/**
+ * Membaca input bilangan bulat tanpa pemisah ribuan.
+ * Contoh sah: "12", " 600 ", "-3" (minus dikenali agar bisa ditolak validasi).
+ * "2,5" atau "2.5" → `decimal`. Huruf atau simbol lain → `invalid`.
+ */
+export function parseIntegerInput(raw: string): ParsedInteger {
+  const text = raw.replace(/\s+/g, '')
+  if (text === '') return { status: 'empty' }
+  if (/^-?\d+$/.test(text)) {
+    const value = Number(text)
+    if (!Number.isSafeInteger(value)) return { status: 'invalid' }
+    return { status: 'ok', value: Object.is(value, -0) ? 0 : value }
+  }
+  if (/^-?(\d+[.,]\d*|[.,]\d+)$/.test(text)) return { status: 'decimal' }
+  return { status: 'invalid' }
+}
