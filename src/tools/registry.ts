@@ -84,6 +84,20 @@ import { Base64Converter } from './base64-converter/Base64Converter'
 import { base64Content } from './base64-converter/content'
 import { UuidGenerator } from './uuid-generator/UuidGenerator'
 import { uuidContent } from './uuid-generator/content'
+import { AgeCalculator } from './kalkulator-umur/AgeCalculator'
+import { ageContent } from './kalkulator-umur/content'
+import { DateCalculator } from './date-calculator/DateCalculator'
+import { dateCalculatorContent } from './date-calculator/content'
+import { Countdown } from './countdown/Countdown'
+import { countdownContent } from './countdown/content'
+import { FuelCalculator } from './kalkulator-konsumsi-bbm/FuelCalculator'
+import { fuelContent } from './kalkulator-konsumsi-bbm/content'
+import { ElectricityCalculator } from './kalkulator-biaya-listrik/ElectricityCalculator'
+import { electricityContent } from './kalkulator-biaya-listrik/content'
+import { PaintCalculator } from './kalkulator-kebutuhan-cat/PaintCalculator'
+import { paintContent } from './kalkulator-kebutuhan-cat/content'
+import { WorldClock } from './world-clock/WorldClock'
+import { worldClockContent } from './world-clock/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -138,4 +152,11 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: urlEncoderContent, Component: UrlEncoder },
   { content: base64Content, Component: Base64Converter },
   { content: uuidContent, Component: UuidGenerator },
+  { content: ageContent, Component: AgeCalculator },
+  { content: dateCalculatorContent, Component: DateCalculator },
+  { content: countdownContent, Component: Countdown },
+  { content: fuelContent, Component: FuelCalculator },
+  { content: electricityContent, Component: ElectricityCalculator },
+  { content: paintContent, Component: PaintCalculator },
+  { content: worldClockContent, Component: WorldClock },
 ]
