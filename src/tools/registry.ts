@@ -48,6 +48,18 @@ import { GradeConversionCalculator } from './kalkulator-konversi-nilai/GradeConv
 import { gradeConversionContent } from './kalkulator-konversi-nilai/content'
 import { WordCounter } from './word-counter/WordCounter'
 import { wordCounterContent } from './word-counter/content'
+import { CharacterCounter } from './character-counter/CharacterCounter'
+import { characterCounterContent } from './character-counter/content'
+import { CaseConverter } from './case-converter/CaseConverter'
+import { caseConverterContent } from './case-converter/content'
+import { RemoveDuplicateLines } from './remove-duplicate-lines/RemoveDuplicateLines'
+import { removeDuplicateLinesContent } from './remove-duplicate-lines/content'
+import { TextReverser } from './text-reverser/TextReverser'
+import { textReverserContent } from './text-reverser/content'
+import { RemoveExtraSpaces } from './remove-extra-spaces/RemoveExtraSpaces'
+import { removeExtraSpacesContent } from './remove-extra-spaces/content'
+import { LineCounter } from './line-counter/LineCounter'
+import { lineCounterContent } from './line-counter/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -84,4 +96,10 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: scorePercentageContent, Component: ScorePercentageCalculator },
   { content: gradeConversionContent, Component: GradeConversionCalculator },
   { content: wordCounterContent, Component: WordCounter },
+  { content: characterCounterContent, Component: CharacterCounter },
+  { content: caseConverterContent, Component: CaseConverter },
+  { content: removeDuplicateLinesContent, Component: RemoveDuplicateLines },
+  { content: textReverserContent, Component: TextReverser },
+  { content: removeExtraSpacesContent, Component: RemoveExtraSpaces },
+  { content: lineCounterContent, Component: LineCounter },
 ]
