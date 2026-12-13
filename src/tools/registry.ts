@@ -26,6 +26,14 @@ import { InterestCalculator } from './kalkulator-bunga/InterestCalculator'
 import { interestContent } from './kalkulator-bunga/content'
 import { SplitBillCalculator } from './split-bill/SplitBillCalculator'
 import { splitBillContent } from './split-bill/content'
+import { TaxCalculator } from './kalkulator-pajak/TaxCalculator'
+import { taxContent } from './kalkulator-pajak/content'
+import { TipCalculator } from './kalkulator-tip/TipCalculator'
+import { tipContent } from './kalkulator-tip/content'
+import { PriceIncreaseCalculator } from './kalkulator-kenaikan-harga/PriceIncreaseCalculator'
+import { priceIncreaseContent } from './kalkulator-kenaikan-harga/content'
+import { PriceComparisonCalculator } from './kalkulator-perbandingan-harga/PriceComparisonCalculator'
+import { priceComparisonContent } from './kalkulator-perbandingan-harga/content'
 import type { ToolPageDefinition } from './types'
 
 /**
@@ -51,4 +59,8 @@ export const TOOL_PAGES: ToolPageDefinition[] = [
   { content: savingsContent, Component: SavingsCalculator },
   { content: interestContent, Component: InterestCalculator },
   { content: splitBillContent, Component: SplitBillCalculator },
+  { content: taxContent, Component: TaxCalculator },
+  { content: tipContent, Component: TipCalculator },
+  { content: priceIncreaseContent, Component: PriceIncreaseCalculator },
+  { content: priceComparisonContent, Component: PriceComparisonCalculator },
 ]
