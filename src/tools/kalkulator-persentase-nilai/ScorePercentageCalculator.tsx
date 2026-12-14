@@ -102,7 +102,7 @@ export function ScorePercentageCalculator() {
       `Persentase nilai: ${percent}`,
       `Selisih ke nilai sempurna: ${pts(result.gapToPerfect)}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-persentase-nilai')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-persentase-nilai')}`,
     ].join('\n')
   } else if (result?.mode === 'target') {
     const min = formatNumber(result.minimumScore, 2)
@@ -130,7 +130,7 @@ export function ScorePercentageCalculator() {
         ? [`Saran skor bulat: ${formatNumber(result.roundedUp, 0)}`]
         : []),
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-persentase-nilai')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-persentase-nilai')}`,
     ].join('\n')
   }
 

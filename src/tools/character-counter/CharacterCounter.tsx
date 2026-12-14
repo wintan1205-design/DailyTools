@@ -46,7 +46,7 @@ export function CharacterCounter() {
         `Kata: ${n(stats.words)}`,
         `Baris: ${n(stats.lines)}`,
         '',
-        `Hitung di DailyToolsID: ${absoluteUrl('/character-counter')}`,
+        `Hitung di SakuKira: ${absoluteUrl('/character-counter')}`,
       ].join('\n')
     }
   }

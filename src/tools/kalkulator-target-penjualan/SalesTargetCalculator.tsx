@@ -89,7 +89,7 @@ export function SalesTargetCalculator() {
       `Omzet rata-rata per hari: ${dailyRevenue}`,
       `Omzet jika target tercapai: ${achieved}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-target-penjualan')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-target-penjualan')}`,
     ].join('\n')
   }
 

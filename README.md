@@ -1,8 +1,8 @@
-# DailyToolsID
+# SakuKira
 
-Website: https://dailytoolsid.netlify.app
+Website: https://sakukira.netlify.app
 
-**Smart Tools for Everyday Needs.** Platform alat bantu online gratis untuk kebutuhan sehari-hari di Indonesia.
+**50+ Alat Praktis Harian.** Platform alat bantu online gratis untuk kebutuhan sehari-hari di Indonesia.
 
 Status: **Phase 1 (fondasi)** selesai. Halaman tools (kalkulator dll.) dibuat mulai Phase 2.
 
@@ -42,9 +42,16 @@ npm run preview   # lihat hasil build
 
 ## Deploy ke Netlify
 
-Pengaturan sudah ada di `netlify.toml` (build: `npm run build`, folder: `dist`). Netlify otomatis mengisi alamat
-website (cadangan: `https://dailytoolsid.netlify.app`) untuk canonical URL dan sitemap. Jika memakai domain sendiri, atur variabel lingkungan `SITE_URL`
-(contoh: `https://dailytools.id`).
+Pengaturan sudah ada di `netlify.toml` (build: `npm run build`, folder: `dist`). Canonical URL dan sitemap memakai
+alamat resmi `https://sakukira.netlify.app`. Jika nanti memakai domain sendiri, atur variabel lingkungan `SITE_URL`
+(contoh: `https://sakukira.id`).
+
+## Logo dan favicon
+
+Ikon logo diambil langsung dari gambar logo asli (`scripts/brand/logo-sakukira-sumber.jpg`), dipotong dan dijadikan PNG
+transparan dengan `python3 scripts/brand/cut-logo.py scripts/brand/logo-sakukira-sumber.jpg scripts/brand/logo-sakukira-master.png`.
+Header/footer memakai `src/assets/logo-sakukira.png` (192 px). Favicon, apple-touch-icon, dan og-image dibuat ulang dengan
+`node scripts/brand-assets.mjs` (butuh Playwright + Chromium).
 
 ## Menambah tools (Phase 2 dan seterusnya)
 

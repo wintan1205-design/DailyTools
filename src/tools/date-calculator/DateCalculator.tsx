@@ -142,7 +142,7 @@ export function DateCalculator() {
 
   const title = mode === 'selisih' ? 'Hasil Selisih Tanggal' : 'Hasil Tambah / Kurangi Tanggal'
   const shareText = result
-    ? [title, ...result.share, '', `Hitung di DailyToolsID: ${absoluteUrl('/date-calculator')}`].join('\n')
+    ? [title, ...result.share, '', `Hitung di SakuKira: ${absoluteUrl('/date-calculator')}`].join('\n')
     : undefined
 
   return (

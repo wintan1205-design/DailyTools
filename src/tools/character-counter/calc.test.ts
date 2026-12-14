@@ -10,11 +10,11 @@ function expectFinite(s: CharacterStats) {
 }
 
 describe('analyzeCharacters', () => {
-  it('contoh di halaman: "DailyToolsID 2026"', () => {
-    expect(analyzeCharacters('DailyToolsID 2026')).toEqual({
-      characters: 17,
-      charactersNoSpaces: 16,
-      letters: 12,
+  it('contoh di halaman: "SakuKira 2026"', () => {
+    expect(analyzeCharacters('SakuKira 2026')).toEqual({
+      characters: 13,
+      charactersNoSpaces: 12,
+      letters: 8,
       digits: 4,
       whitespace: 1,
       words: 2,

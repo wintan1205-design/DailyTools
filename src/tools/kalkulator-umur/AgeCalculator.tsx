@@ -93,7 +93,7 @@ export function AgeCalculator() {
       `Total hari: ${formatNumber(age.totalDays, 0)} hari`,
       `Ulang tahun ke-${result.nextAge}: ${formatLongDateId(result.nextBirthday)} (${next.toLowerCase()})`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-umur')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-umur')}`,
     ].join('\n')
   }
 

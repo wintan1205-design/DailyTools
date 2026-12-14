@@ -4,7 +4,7 @@ import { buildQr } from './qr'
 
 describe('validateQrInput', () => {
   it('teks, link, dan nomor WhatsApp diterima', () => {
-    for (const t of ['Halo', 'https://dailytoolsid.netlify.app', 'https://wa.me/6281234567890', 'a']) {
+    for (const t of ['Halo', 'https://sakukira.netlify.app', 'https://wa.me/6281234567890', 'a']) {
       expect(validateQrInput(t)).toEqual({ ok: true, text: t })
     }
   })
@@ -58,7 +58,7 @@ describe('buildQr', () => {
     }
   })
   it('tingkat koreksi lebih tinggi membuat QR lebih padat', () => {
-    const text = 'https://dailytoolsid.netlify.app/qr-code-generator'
+    const text = 'https://sakukira.netlify.app/qr-code-generator'
     const sizes = (['L', 'M', 'Q', 'H'] as const).map((l) => {
       const r = buildQr(text, l)
       return r.ok ? r.qr.size : 0
@@ -78,8 +78,8 @@ describe('buildQr', () => {
     expect(buildQr('Kafe ☕ Bu Siti — café', 'M').ok).toBe(true)
   })
   it('hasil sama untuk teks yang sama (tidak acak)', () => {
-    const a = buildQr('DailyToolsID', 'Q')
-    const b = buildQr('DailyToolsID', 'Q')
+    const a = buildQr('SakuKira', 'Q')
+    const b = buildQr('SakuKira', 'Q')
     if (a.ok && b.ok) {
       for (let r = 0; r < a.qr.size; r++) for (let c = 0; c < a.qr.size; c++) expect(a.qr.isDark(r, c)).toBe(b.qr.isDark(r, c))
     }

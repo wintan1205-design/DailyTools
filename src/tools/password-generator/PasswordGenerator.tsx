@@ -121,7 +121,7 @@ export function PasswordGenerator() {
             value={sliderValue}
             onChange={(e) => setLength(e.target.value)}
             aria-label="Geser untuk mengatur panjang password"
-            className="mt-3 h-8 w-full cursor-pointer accent-primary dark:accent-blue-400"
+            className="mt-3 h-8 w-full cursor-pointer accent-accent"
           />
         </div>
 

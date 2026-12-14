@@ -54,11 +54,11 @@ export function CategoryPage({ id }: { id: CategoryId }) {
               <Icon className="size-6 sm:size-7" aria-hidden />
             </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-white">{category.name}</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-cream">{category.name}</h1>
               <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                 {category.intro}
               </p>
-              <p className="mt-3 text-sm font-medium text-primary dark:text-blue-400">{tools.length} tools</p>
+              <p className="mt-3 text-sm font-medium text-accent-text">{tools.length} tools</p>
             </div>
           </div>
         </Container>
@@ -69,7 +69,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
         <ToolGrid tools={tools} showCategory={false} anchorIds />
 
         <section aria-labelledby="about-cat" className="mt-14 max-w-3xl">
-          <h2 id="about-cat" className="text-lg font-semibold tracking-tight text-ink sm:text-xl dark:text-white">
+          <h2 id="about-cat" className="text-lg font-semibold tracking-tight text-ink sm:text-xl dark:text-cream">
             Tentang kategori {category.name}
           </h2>
           <div className="prose-dt mt-3">

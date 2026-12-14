@@ -66,7 +66,7 @@ describe('CODE128', () => {
   })
 
   it('valid: huruf, angka, spasi, dan simbol ASCII, 1–80 karakter', () => {
-    for (const t of ['DailyToolsID', 'INV-2026/001 #A', '0', '~!@#$%^&*()_+{}|:"<>?', 'x'.repeat(CODE128_MAX)]) {
+    for (const t of ['SakuKira', 'INV-2026/001 #A', '0', '~!@#$%^&*()_+{}|:"<>?', 'x'.repeat(CODE128_MAX)]) {
       expect(generateBarcode(t, 'CODE128').ok, t).toBe(true)
     }
   })

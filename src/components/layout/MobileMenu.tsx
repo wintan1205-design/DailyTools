@@ -29,7 +29,7 @@ export function MobileMenu({ open, onClose }: Props) {
     cn(
       'flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
       isActive
-        ? 'bg-surface text-navy font-semibold dark:bg-night-raised dark:text-white'
+        ? 'bg-surface text-navy font-semibold dark:bg-night-raised dark:text-cream'
         : 'text-ink hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800',
     )
 
@@ -51,7 +51,7 @@ export function MobileMenu({ open, onClose }: Props) {
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 pt-[env(safe-area-inset-top)] dark:border-slate-700">
-          <Logo onClick={onClose} />
+          <Logo onClick={onClose} tagline="never" />
           <button
             type="button"
             onClick={onClose}

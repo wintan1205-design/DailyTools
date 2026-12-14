@@ -10,7 +10,7 @@ const MODES: Option<Base64Mode>[] = [
 const CONFIG = {
   encode: {
     inputLabel: 'Teks asli',
-    placeholder: 'Contoh: DailyToolsID',
+    placeholder: 'Contoh: SakuKira',
     outputLabel: 'Hasil Base64',
     note: 'Teks diubah ke byte UTF-8 lalu ke Base64, jadi huruf beraksen dan emoji tetap aman.',
   },

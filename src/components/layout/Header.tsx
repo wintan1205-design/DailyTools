@@ -10,7 +10,7 @@ import { MobileMenu } from './MobileMenu'
 import { ThemeToggle } from './ThemeToggle'
 
 const iconBtn =
-  'flex size-10 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+  'flex size-10 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cream'
 
 export function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
@@ -70,8 +70,8 @@ export function Header() {
     cn(
       'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
       isActive
-        ? 'text-navy font-semibold dark:text-white'
-        : 'text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white',
+        ? 'text-navy font-semibold dark:text-cream'
+        : 'text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-cream',
     )
 
   return (
@@ -108,7 +108,7 @@ export function Header() {
                         <span className="icon-tile size-8">
                           <Icon className="size-4" aria-hidden />
                         </span>
-                        <span className="font-medium text-ink dark:text-white">{c.name}</span>
+                        <span className="font-medium text-ink dark:text-cream">{c.name}</span>
                       </Link>
                     )
                   })}

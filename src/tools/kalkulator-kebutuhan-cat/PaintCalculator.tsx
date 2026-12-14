@@ -85,7 +85,7 @@ export function PaintCalculator() {
       `Total cat: ${liters}`,
       `Setara: ${cans} atau ${pails}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-kebutuhan-cat')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-kebutuhan-cat')}`,
     ].join('\n')
   }
 

@@ -12,7 +12,7 @@ export function AllToolsBrowser() {
     cn(
       'shrink-0 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors',
       active
-        ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy'
+        ? 'border-navy bg-navy text-white dark:border-cream dark:bg-cream dark:text-navy'
         : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-night-card dark:text-slate-300 dark:hover:border-slate-600',
     )
 

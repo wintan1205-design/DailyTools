@@ -10,7 +10,7 @@ export const ALL_TOOLS_PATH = '/semua-tools'
 /** Halaman berisi seluruh 50 tools, dipisah dari homepage agar homepage tetap ringkas. */
 export function AllToolsPage() {
   const title = 'Semua Tools Online Gratis'
-  const description = `Daftar lengkap ${TOOLS.length} alat bantu online gratis DailyToolsID: kalkulator keuangan, bisnis, pendidikan, teks, digital, konversi satuan, dan gaya hidup.`
+  const description = `Daftar lengkap ${TOOLS.length} alat bantu online gratis SakuKira: kalkulator keuangan, bisnis, pendidikan, teks, digital, konversi satuan, dan gaya hidup.`
 
   const jsonLd = [
     {
@@ -47,9 +47,9 @@ export function AllToolsPage() {
       <div className="border-b border-slate-200/70 bg-surface dark:border-slate-800 dark:bg-slate-950/30">
         <Container className="py-8 sm:py-12">
           <Breadcrumbs items={[{ name: 'Beranda', path: '/' }, { name: 'Semua Tools' }]} />
-          <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-white">Semua Tools</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-cream">Semua Tools</h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-            Semua {TOOLS.length} alat bantu DailyToolsID dalam 7 kategori. Pilih kategori untuk menyaring daftar, atau
+            Semua {TOOLS.length} alat bantu SakuKira dalam 7 kategori. Pilih kategori untuk menyaring daftar, atau
             ketuk ikon bintang untuk menyimpan tools favoritmu.
           </p>
         </Container>

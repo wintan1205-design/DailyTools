@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 export const inputClass = (hasError?: boolean, extra?: string) =>
   cn(
     'h-12 w-full rounded-xl border bg-white text-base text-ink tabular-nums shadow-card outline-none transition-colors placeholder:text-slate-400',
-    'focus:border-primary focus:ring-4 focus:ring-primary/15 dark:bg-night-raised dark:text-white dark:placeholder:text-slate-500',
+    'focus:border-accent focus:ring-4 focus:ring-accent/30 dark:bg-night-raised dark:text-cream dark:placeholder:text-slate-400',
     hasError
       ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-400'
       : 'border-slate-300 dark:border-white/10',

@@ -113,7 +113,7 @@ export function InstallmentCalculator() {
       `Total bunga: ${interest}`,
       `Total pembayaran: ${total}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-cicilan')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-cicilan')}`,
     ].join('\n')
   }
 

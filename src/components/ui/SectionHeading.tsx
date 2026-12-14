@@ -13,7 +13,7 @@ export function SectionHeading({ id, title, description, icon: Icon, action }: P
   return (
     <div className="mb-6 flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <h2 id={id} className="flex items-center gap-2 text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl dark:text-white">
+        <h2 id={id} className="flex items-center gap-2 text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl dark:text-cream">
           {Icon && <Icon className="size-5 text-slate-400 dark:text-slate-500" aria-hidden />}
           {title}
         </h2>

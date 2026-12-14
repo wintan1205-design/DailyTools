@@ -35,10 +35,10 @@ export function OptionGroup<T extends string>({ name, legend, value, options, on
             <label
               key={o.value}
               className={cn(
-                'flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border py-2 text-center transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15',
+                'flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border py-2 text-center transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/30',
                 compact ? 'px-1.5' : 'px-3',
                 active
-                  ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy'
+                  ? 'border-navy bg-navy text-white dark:border-cream dark:bg-cream dark:text-navy'
                   : 'border-slate-200 bg-white text-ink hover:border-slate-300 dark:border-white/10 dark:bg-night-raised dark:text-slate-100',
               )}
             >

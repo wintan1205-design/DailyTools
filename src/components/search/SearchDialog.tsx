@@ -106,7 +106,7 @@ export function SearchDialog({ open, onClose, inputRef }: Props) {
                       search.setQuery(term)
                       inputRef.current?.focus()
                     }}
-                    className="rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-600 transition-colors hover:border-primary hover:text-primary dark:border-slate-700 dark:text-slate-300"
+                    className="rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-600 transition-colors hover:border-accent hover:text-accent-text dark:border-slate-700 dark:text-slate-300"
                   >
                     {term}
                   </button>

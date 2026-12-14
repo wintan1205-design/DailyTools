@@ -11,11 +11,11 @@ export function CategoryCard({ category }: { category: Category }) {
       to={category.slug}
       className="card group flex h-full items-center gap-3 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-white/15 hover:shadow-card-hover sm:flex-col sm:items-start sm:gap-4 sm:p-5"
     >
-      <div className="icon-tile size-11 transition-colors group-hover:border-navy group-hover:bg-navy group-hover:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-navy">
+      <div className="icon-tile size-11 transition-colors group-hover:border-navy group-hover:bg-navy group-hover:text-white dark:group-hover:border-cream dark:group-hover:bg-cream dark:group-hover:text-navy">
         <Icon className="size-5" aria-hidden />
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="font-semibold text-navy dark:text-white">{category.name}</h3>
+        <h3 className="font-semibold text-navy dark:text-cream">{category.name}</h3>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
           <span className="sm:hidden">{count} tools</span>
           <span className="hidden sm:inline">{category.summary}</span>

@@ -35,7 +35,7 @@ function FavoriteToggle({ slug, name }: { slug: string; name: string }) {
         'inline-flex h-10 items-center gap-2 rounded-xl border px-3.5 text-sm font-medium transition-colors',
         active
           ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300'
-          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-ink dark:border-white/10 dark:bg-night-card dark:text-slate-300 dark:hover:text-white',
+          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-ink dark:border-white/10 dark:bg-night-card dark:text-slate-300 dark:hover:text-cream',
       )}
     >
       <Star className="size-4" fill={active ? 'currentColor' : 'none'} aria-hidden />
@@ -115,7 +115,7 @@ export function ToolPageLayout({ content, children }: Props) {
               <Icon className="size-6 sm:size-7" aria-hidden />
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-white">{tool.name}</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-cream">{tool.name}</h1>
               <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                 {content.intro}
               </p>

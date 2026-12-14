@@ -53,8 +53,8 @@ export function PercentInput({ id, label, value, onChange, hint, error, placehol
                 aria-pressed={active}
                 className={cn(
                   active
-                    ? 'h-10 min-w-0 flex-1 sm:flex-none sm:min-w-14 rounded-lg border border-navy bg-navy text-sm font-semibold text-white dark:border-white dark:bg-white dark:text-navy'
-                    : 'h-10 min-w-0 flex-1 sm:flex-none sm:min-w-14 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-ink dark:border-white/10 dark:bg-night-raised dark:text-slate-300 dark:hover:text-white',
+                    ? 'h-10 min-w-0 flex-1 sm:flex-none sm:min-w-14 rounded-lg border border-navy bg-navy text-sm font-semibold text-white dark:border-cream dark:bg-cream dark:text-navy'
+                    : 'h-10 min-w-0 flex-1 sm:flex-none sm:min-w-14 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-ink dark:border-white/10 dark:bg-night-raised dark:text-slate-300 dark:hover:text-cream',
                   compactPresets ? 'px-1 sm:px-3' : 'px-3',
                 )}
               >

@@ -15,7 +15,7 @@ interface RowCardProps {
 export function RowCard({ title, onRemove, canRemove, children }: RowCardProps) {
   return (
     <fieldset className="relative min-w-0 rounded-xl border border-slate-200/90 bg-surface p-3 sm:p-4 dark:border-white/[0.07] dark:bg-night-raised/60">
-      <legend className="float-left mb-1.5 w-full pr-12 text-[15px] leading-10 font-bold text-ink dark:text-white">{title}</legend>
+      <legend className="float-left mb-1.5 w-full pr-12 text-[15px] leading-10 font-bold text-ink dark:text-cream">{title}</legend>
       <button
         type="button"
         onClick={onRemove}

@@ -17,11 +17,11 @@ export const characterCounterContent: ToolPageContent = {
   examples: [
     {
       title: 'Nama brand dan tahun',
-      description: 'Teks: "DailyToolsID 2026"',
+      description: 'Teks: "SakuKira 2026"',
       rows: [
-        { label: 'Total karakter (dengan spasi)', value: '17', strong: true },
-        { label: 'Karakter tanpa spasi', value: '16' },
-        { label: 'Huruf (D-a-i-l-y-T-o-o-l-s-I-D)', value: '12' },
+        { label: 'Total karakter (dengan spasi)', value: '13', strong: true },
+        { label: 'Karakter tanpa spasi', value: '12' },
+        { label: 'Huruf (S-a-k-u-K-i-r-a)', value: '8' },
         { label: 'Angka (2-0-2-6)', value: '4' },
         { label: 'Spasi', value: '1' },
         { label: 'Kata / baris', value: '2 / 1' },

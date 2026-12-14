@@ -143,7 +143,7 @@ export function InterestCalculator() {
       `Total nilai akhir: ${final}`,
       `Pertumbuhan: ${growth}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-bunga')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-bunga')}`,
     ].join('\n')
   }
 

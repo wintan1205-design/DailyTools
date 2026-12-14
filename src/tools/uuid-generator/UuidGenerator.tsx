@@ -90,7 +90,7 @@ export function UuidGenerator() {
         }
         emptyText="Isi jumlah UUID, lalu tekan Buat UUID. Hasilnya akan muncul di sini."
         shareText={text ?? undefined}
-        shareTitle="UUID dari DailyToolsID"
+        shareTitle="UUID dari SakuKira"
         revealSignal={revealSignal}
       />
     </div>

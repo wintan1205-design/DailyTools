@@ -96,7 +96,7 @@ export function ElectricityCalculator() {
       `Biaya bulanan (30 hari): ${formatRupiah(result.monthlyCost)}`,
       `Biaya tahunan (365 hari): ${formatRupiah(result.yearlyCost)}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-biaya-listrik')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-biaya-listrik')}`,
     ].join('\n')
   }
 

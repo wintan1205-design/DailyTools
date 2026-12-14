@@ -47,7 +47,7 @@ export function WordCounter() {
         `Waktu baca: ${formatDuration(stats.readingSeconds)}`,
         `Waktu bicara: ${formatDuration(stats.speakingSeconds)}`,
         '',
-        `Hitung di DailyToolsID: ${absoluteUrl('/word-counter')}`,
+        `Hitung di SakuKira: ${absoluteUrl('/word-counter')}`,
       ].join('\n')
     }
   }

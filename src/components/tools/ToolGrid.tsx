@@ -15,7 +15,7 @@ export function ToolGrid({ tools, showCategory = true, anchorIds = false }: Prop
         <li
           key={tool.slug}
           id={anchorIds ? tool.slug : undefined}
-          className="scroll-mt-24 rounded-2xl transition-shadow data-[highlight]:ring-2 data-[highlight]:ring-primary data-[highlight]:ring-offset-2 data-[highlight]:ring-offset-white dark:data-[highlight]:ring-offset-navy"
+          className="scroll-mt-24 rounded-2xl transition-shadow data-[highlight]:ring-2 data-[highlight]:ring-accent data-[highlight]:ring-offset-2 data-[highlight]:ring-offset-white dark:data-[highlight]:ring-offset-night"
         >
           <ToolCard tool={tool} showCategory={showCategory} />
         </li>

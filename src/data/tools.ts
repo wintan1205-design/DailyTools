@@ -21,7 +21,7 @@ export interface Tool {
   recommended?: boolean
 }
 
-/** Daftar lengkap 50 tools sesuai Master Blueprint DailyTools. */
+/** Daftar lengkap 50 tools sesuai Master Blueprint. */
 export const TOOLS: Tool[] = [
   // ── Finance ──────────────────────────────────────────────
   { slug: 'kalkulator-diskon', name: 'Kalkulator Diskon', category: 'finance', description: 'Hitung nominal diskon dan harga akhir setelah potongan.', keywords: ['diskon', 'potongan harga', 'promo', 'sale', 'discount'], status: 'available', popular: true },

@@ -89,7 +89,7 @@ export function SplitBillCalculator() {
       `Patungan per orang: ${per}`,
       `Saran pembulatan: ${rounded} per orang`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/split-bill')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/split-bill')}`,
     ].join('\n')
   }
 

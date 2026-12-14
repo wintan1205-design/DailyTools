@@ -40,11 +40,11 @@ function TimerBoxes({ parts, passed }: { parts: DurationParts; passed: boolean }
             className={cn(
               'min-w-0 rounded-xl border px-1 py-2.5 text-center',
               passed
-                ? 'border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03]'
-                : 'border-primary/20 bg-primary/5 dark:border-primary/30 dark:bg-primary/10',
+                ? 'border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-cream/[0.03]'
+                : 'border-accent/30 bg-accent-soft',
             )}
           >
-            <span className="block truncate text-xl font-bold text-ink tabular-nums sm:text-3xl dark:text-white">
+            <span className="block truncate text-xl font-bold text-ink tabular-nums sm:text-3xl dark:text-cream">
               {label === 'Hari' ? value.toLocaleString('id-ID') : String(value).padStart(2, '0')}
             </span>
             <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{label}</span>
@@ -128,7 +128,7 @@ export function Countdown() {
           ? 'Status: waktunya tiba!'
           : `Status: sudah lewat ${remaining}`,
       '',
-      `Buat countdown di DailyToolsID: ${absoluteUrl('/countdown')}`,
+      `Buat countdown di SakuKira: ${absoluteUrl('/countdown')}`,
     ].join('\n')
   }
 

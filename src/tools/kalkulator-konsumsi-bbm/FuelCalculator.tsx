@@ -128,7 +128,7 @@ export function FuelCalculator() {
   }
 
   const title = mode === 'biaya' ? 'Estimasi Biaya BBM Perjalanan' : 'Rasio Konsumsi BBM'
-  const shareText = result ? [title, ...result.share, '', `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-konsumsi-bbm')}`].join('\n') : undefined
+  const shareText = result ? [title, ...result.share, '', `Hitung di SakuKira: ${absoluteUrl('/kalkulator-konsumsi-bbm')}`].join('\n') : undefined
 
   return (
     <div className="grid gap-5 lg:grid-cols-2 lg:gap-8 [&>*]:min-w-0">

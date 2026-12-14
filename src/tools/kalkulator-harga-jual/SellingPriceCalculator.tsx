@@ -86,7 +86,7 @@ export function SellingPriceCalculator() {
       `Keuntungan: ${profit}`,
       `Setara markup: ${markup}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-harga-jual')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-harga-jual')}`,
     ].join('\n')
   }
 

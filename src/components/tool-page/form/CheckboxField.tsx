@@ -19,7 +19,7 @@ export function CheckboxField({ id, label, description, checked, onChange }: Pro
     <label
       htmlFor={id}
       className={cn(
-        'flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15',
+        'flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/30',
         checked
           ? 'border-navy bg-white dark:border-white/60 dark:bg-night-raised'
           : 'border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-night-raised',
@@ -38,7 +38,7 @@ export function CheckboxField({ id, label, description, checked, onChange }: Pro
         className={cn(
           'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors',
           checked
-            ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy'
+            ? 'border-navy bg-navy text-white dark:border-cream dark:bg-cream dark:text-navy'
             : 'border-slate-300 bg-white dark:border-white/30 dark:bg-transparent',
         )}
       >

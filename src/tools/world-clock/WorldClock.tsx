@@ -32,23 +32,23 @@ function ClockCard({ zone, now, localTz }: { zone: Zone; now: number | null; loc
     <li
       className={cn(
         'min-w-0 rounded-2xl border bg-surface p-4 dark:bg-night-raised',
-        isReference ? 'border-primary/40 dark:border-primary/50' : 'border-slate-200/90 dark:border-white/[0.07]',
+        isReference ? 'border-accent/60' : 'border-slate-200/90 dark:border-white/[0.07]',
       )}
     >
       {/* Ringkas: kota di kiri, jam di kanan, agar 12 kartu tidak terlalu panjang di HP. */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-semibold break-words text-ink dark:text-white">{zone.city}</h3>
+          <h3 className="font-semibold break-words text-ink dark:text-cream">{zone.city}</h3>
           <p className="text-sm leading-snug break-words text-slate-500 dark:text-slate-400">{zone.region}</p>
         </div>
         {/* role="timer": pembaca layar tidak membacakan perubahan setiap detik. */}
-        <p role="timer" aria-live="off" className="shrink-0 text-2xl font-bold tracking-tight text-ink tabular-nums dark:text-white">
+        <p role="timer" aria-live="off" className="shrink-0 text-2xl font-bold tracking-tight text-ink tabular-nums dark:text-cream">
           {t ? t.clock : '--:--:--'}
         </p>
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
         <span className="text-slate-600 dark:text-slate-300">{t ? t.dateText : 'Memuat waktu…'}</span>
-        <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+        <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-cream/[0.06] dark:text-slate-300">
           {t ? t.relativeDay : '…'}
         </span>
       </div>
@@ -145,14 +145,14 @@ export function WorldClock() {
       `= ${toText}, ${formatLongDateId(result.toDate)}`,
       `Selisih: ${diff}`,
       '',
-      `Cek di DailyToolsID: ${absoluteUrl('/world-clock')}`,
+      `Cek di SakuKira: ${absoluteUrl('/world-clock')}`,
     ].join('\n')
   }
 
   return (
     <div className="space-y-8">
       <section aria-labelledby="jam-sekarang-title">
-        <h2 id="jam-sekarang-title" className="text-lg font-semibold text-ink dark:text-white">
+        <h2 id="jam-sekarang-title" className="text-lg font-semibold text-ink dark:text-cream">
           Waktu sekarang
         </h2>
         <div className="relative mt-3">
@@ -188,7 +188,7 @@ export function WorldClock() {
       </section>
 
       <section aria-labelledby="konverter-jam-title">
-        <h2 id="konverter-jam-title" className="text-lg font-semibold text-ink dark:text-white">
+        <h2 id="konverter-jam-title" className="text-lg font-semibold text-ink dark:text-cream">
           Konverter jam cepat
         </h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Pilih jam di zona asal untuk melihat jam yang sama di zona tujuan.</p>
@@ -198,7 +198,7 @@ export function WorldClock() {
             <button
               type="button"
               onClick={swap}
-              className="-my-2 inline-flex h-10 items-center gap-1.5 rounded-xl px-2 text-sm font-medium text-primary hover:bg-primary/5 dark:text-blue-300"
+              className="-my-2 inline-flex h-10 items-center gap-1.5 rounded-xl px-2 text-sm font-medium text-accent-text hover:bg-accent-soft"
             >
               <ArrowRightLeft className="size-4 rotate-90" aria-hidden />
               Tukar zona

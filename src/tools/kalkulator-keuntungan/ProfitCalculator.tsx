@@ -102,7 +102,7 @@ export function ProfitCalculator() {
       `Pendapatan: ${revenue}`,
       headline,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-keuntungan')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-keuntungan')}`,
     ].join('\n')
   }
 

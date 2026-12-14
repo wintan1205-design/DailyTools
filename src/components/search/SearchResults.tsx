@@ -23,7 +23,7 @@ export function SearchResults({ id, query, results, activeIndex, onHover, onPick
     return (
       <div className="flex flex-col items-center px-4 py-8 text-center">
         <SearchX className="size-8 text-slate-300 dark:text-slate-600" aria-hidden />
-        <p className="mt-3 text-sm font-medium text-ink dark:text-white">Tidak ada tools untuk “{query}”</p>
+        <p className="mt-3 text-sm font-medium text-ink dark:text-cream">Tidak ada tools untuk “{query}”</p>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Coba kata lain, misalnya “diskon”, “ipk”, atau “qr”.</p>
       </div>
     )
@@ -51,14 +51,14 @@ export function SearchResults({ id, query, results, activeIndex, onHover, onPick
                 <Icon className="size-[18px]" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium text-ink dark:text-white">{tool.name}</span>
+                <span className="block truncate text-sm font-medium text-ink dark:text-cream">{tool.name}</span>
                 <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
                   {category.shortName}
                   {!isToolAvailable(tool) && ' · Segera hadir'}
                 </span>
               </span>
               <ArrowRight
-                className={cn('size-4 shrink-0 transition-opacity', active ? 'text-primary opacity-100' : 'opacity-0')}
+                className={cn('size-4 shrink-0 transition-opacity', active ? 'text-accent opacity-100' : 'opacity-0')}
                 aria-hidden
               />
             </Link>
