@@ -1,27 +1,24 @@
 import { Link } from 'react-router-dom'
 import { SITE } from '@/config/site'
-import { LOGO_PATHS } from '@/components/brand/logoGeometry'
+import logoUrl from '@/assets/logo-sakukira.png'
 import { cn } from '@/lib/cn'
 
 /**
- * Ikon SakuKira: monogram "SK" + busur skala ukur + jarum tembaga.
- * Warna garis mengikuti `currentColor` (arang di mode terang, cream di mode gelap),
- * aksen memakai token `accent` yang otomatis lebih terang di mode gelap.
- * `detail` menampilkan garis skala kecil (matikan untuk ukuran sangat kecil).
+ * Ikon SakuKira: gambar logo asli pemilik (monogram "SK" + busur skala + jarum tembaga),
+ * dipotong dan dijadikan PNG transparan (lihat scripts/brand/cut-logo.py).
+ * Garis logonya biru tua, jadi di mode gelap ikon diberi latar kotak membulat cream #FAF7F2
+ * agar tetap jelas tanpa mengubah warna aslinya.
  */
-export function LogoMark({ className = 'size-9', detail = true }: { className?: string; detail?: boolean }) {
-  const p = LOGO_PATHS
+export function LogoMark({ className = 'size-10' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className={cn('shrink-0 text-navy dark:text-cream', className)} aria-hidden>
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path d={p.arc} strokeWidth="1.8" />
-        {detail && <path d={p.ticks} className="stroke-accent" strokeWidth="0.9" />}
-        <path d={p.s} strokeWidth="3.4" />
-        <path d={p.k} strokeWidth="3.4" />
-      </g>
-      <path d={p.needle} className="fill-accent" />
-      <circle cx={p.pivot.cx} cy={p.pivot.cy} r={p.pivot.r} fill="currentColor" />
-    </svg>
+    <span
+      className={cn(
+        'flex shrink-0 items-center justify-center rounded-xl dark:bg-canvas dark:p-[3px]',
+        className,
+      )}
+    >
+      <img src={logoUrl} alt="" width={192} height={192} decoding="async" className="size-full object-contain" />
+    </span>
   )
 }
 

@@ -48,9 +48,10 @@ alamat resmi `https://sakukira.netlify.app`. Jika nanti memakai domain sendiri, 
 
 ## Logo dan favicon
 
-Bentuk ikon ada di `src/components/brand/logoGeometry.ts` (dipakai komponen `Logo`). Setelah mengubahnya, buat ulang
-`public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, dan `og-image.png` dengan `node scripts/brand-assets.mjs`
-(butuh Playwright + Chromium).
+Ikon logo diambil langsung dari gambar logo asli (`scripts/brand/logo-sakukira-sumber.jpg`), dipotong dan dijadikan PNG
+transparan dengan `python3 scripts/brand/cut-logo.py scripts/brand/logo-sakukira-sumber.jpg scripts/brand/logo-sakukira-master.png`.
+Header/footer memakai `src/assets/logo-sakukira.png` (192 px). Favicon, apple-touch-icon, dan og-image dibuat ulang dengan
+`node scripts/brand-assets.mjs` (butuh Playwright + Chromium).
 
 ## Menambah tools (Phase 2 dan seterusnya)
 
