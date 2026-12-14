@@ -79,13 +79,13 @@ export const TOOLS: Tool[] = [
   { slug: 'konversi-kecepatan', name: 'Konversi Kecepatan', category: 'unit-converter', description: 'Konversi km/jam, m/detik, mil/jam, knot, dan kaki/detik.', keywords: ['km/jam', 'm/s', 'meter per detik', 'mph', 'knot', 'kecepatan', 'laju'], status: 'available' },
 
   // ── Lifestyle & Productivity ────────────────────────────
-  { slug: 'kalkulator-umur', name: 'Kalkulator Umur', category: 'lifestyle', description: 'Hitung umur secara tepat dalam tahun, bulan, dan hari.', keywords: ['umur', 'usia', 'tanggal lahir', 'age'], status: 'coming-soon', recommended: true },
-  { slug: 'date-calculator', name: 'Date Calculator', category: 'lifestyle', description: 'Hitung selisih dua tanggal atau tambah dan kurangi hari.', keywords: ['tanggal', 'selisih hari', 'hitung hari', 'date'], status: 'coming-soon' },
-  { slug: 'countdown', name: 'Countdown', category: 'lifestyle', description: 'Hitung mundur menuju tanggal dan acara penting.', keywords: ['hitung mundur', 'countdown', 'timer', 'acara'], status: 'coming-soon' },
-  { slug: 'kalkulator-konsumsi-bbm', name: 'Kalkulator Konsumsi BBM', category: 'lifestyle', description: 'Hitung konsumsi dan biaya bahan bakar kendaraan.', keywords: ['bbm', 'bensin', 'konsumsi bahan bakar', 'km/liter'], status: 'coming-soon' },
-  { slug: 'kalkulator-biaya-listrik', name: 'Kalkulator Biaya Listrik', category: 'lifestyle', description: 'Perkirakan biaya listrik peralatan rumah dengan tarifmu sendiri.', keywords: ['listrik', 'kwh', 'tagihan listrik', 'watt'], status: 'coming-soon' },
-  { slug: 'kalkulator-kebutuhan-cat', name: 'Kalkulator Kebutuhan Cat', category: 'lifestyle', description: 'Perkirakan jumlah cat yang dibutuhkan untuk dinding.', keywords: ['cat', 'cat tembok', 'dinding', 'renovasi'], status: 'coming-soon' },
-  { slug: 'world-clock', name: 'World Clock', category: 'lifestyle', description: 'Lihat waktu saat ini di berbagai kota dunia.', keywords: ['jam dunia', 'zona waktu', 'timezone', 'waktu'], status: 'coming-soon' },
+  { slug: 'kalkulator-umur', name: 'Kalkulator Umur', category: 'lifestyle', description: 'Hitung umur secara tepat dalam tahun, bulan, dan hari.', keywords: ['umur', 'usia', 'tanggal lahir', 'age'], status: 'available', recommended: true },
+  { slug: 'date-calculator', name: 'Date Calculator', category: 'lifestyle', description: 'Hitung selisih dua tanggal atau tambah dan kurangi hari.', keywords: ['tanggal', 'selisih hari', 'hitung hari', 'date'], status: 'available' },
+  { slug: 'countdown', name: 'Countdown', category: 'lifestyle', description: 'Hitung mundur menuju tanggal dan acara penting.', keywords: ['hitung mundur', 'countdown', 'timer', 'acara'], status: 'available' },
+  { slug: 'kalkulator-konsumsi-bbm', name: 'Kalkulator Konsumsi BBM', category: 'lifestyle', description: 'Hitung konsumsi dan biaya bahan bakar kendaraan.', keywords: ['bbm', 'bensin', 'konsumsi bahan bakar', 'km/liter'], status: 'available' },
+  { slug: 'kalkulator-biaya-listrik', name: 'Kalkulator Biaya Listrik', category: 'lifestyle', description: 'Perkirakan biaya listrik peralatan rumah dengan tarifmu sendiri.', keywords: ['listrik', 'kwh', 'tagihan listrik', 'watt'], status: 'available' },
+  { slug: 'kalkulator-kebutuhan-cat', name: 'Kalkulator Kebutuhan Cat', category: 'lifestyle', description: 'Perkirakan jumlah cat yang dibutuhkan untuk dinding.', keywords: ['cat', 'cat tembok', 'dinding', 'renovasi'], status: 'available' },
+  { slug: 'world-clock', name: 'World Clock', category: 'lifestyle', description: 'Lihat waktu saat ini di berbagai kota dunia.', keywords: ['jam dunia', 'zona waktu', 'timezone', 'waktu'], status: 'available' },
 ]
 
 export const TOOL_MAP: Record<string, Tool> = Object.fromEntries(TOOLS.map((t) => [t.slug, t]))

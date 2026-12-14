@@ -146,7 +146,7 @@ export const CATEGORIES: Category[] = [
       'Alat bantu untuk kebutuhan rumah dan aktivitas harian, seperti memperkirakan biaya listrik, kebutuhan cat dinding, atau konsumsi BBM kendaraan.',
     about: [
       'Kategori ini berisi tools praktis yang sering dibutuhkan tetapi jarang tersedia dalam satu tempat, dari menghitung umur secara tepat sampai melihat jam di berbagai kota dunia.',
-      'Untuk perhitungan biaya listrik, tarif dimasukkan sendiri oleh pengguna agar sesuai dengan tagihan masing-masing.',
+      'Untuk perhitungan biaya listrik, tersedia tarif referensi rumah tangga PLN yang bisa berubah sewaktu-waktu, dan tarif juga bisa diisi sendiri agar sesuai dengan golongan listrik masing-masing.',
     ],
   },
 ]
