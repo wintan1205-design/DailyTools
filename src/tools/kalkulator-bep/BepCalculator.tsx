@@ -87,7 +87,7 @@ export function BepCalculator() {
       `Produk minimum agar impas (dibulatkan ke atas): ${units}`,
       `Omzet minimum: ${revenue}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-bep')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-bep')}`,
     ].join('\n')
   }
 

@@ -97,7 +97,7 @@ export function SavingsCalculator() {
       `Total bunga: ${interest}`,
       `Estimasi saldo akhir: ${final}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-tabungan')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-tabungan')}`,
     ].join('\n')
   }
 

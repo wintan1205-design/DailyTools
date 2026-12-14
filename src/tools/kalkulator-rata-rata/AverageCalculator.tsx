@@ -68,7 +68,7 @@ export function AverageCalculator() {
       `Terendah: ${formatStat(result.min)}`,
       `Total: ${formatStat(result.sum)}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-rata-rata')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-rata-rata')}`,
     ].join('\n')
   }
 

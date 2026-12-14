@@ -6,7 +6,7 @@ const out = (r: ReturnType<typeof convertBase64>) => (r.ok ? r.output : `ERROR: 
 
 describe('Base64 encode', () => {
   it('contoh di halaman', () => {
-    expect(out(convertBase64('DailyToolsID', 'encode'))).toBe('RGFpbHlUb29sc0lE')
+    expect(out(convertBase64('SakuKira2026', 'encode'))).toBe('U2FrdUtpcmEyMDI2')
   })
   it('teks ASCII dengan padding', () => {
     expect(out(encodeBase64('a'))).toBe('YQ==')
@@ -34,7 +34,7 @@ describe('Base64 encode', () => {
 
 describe('Base64 decode', () => {
   it('contoh di halaman', () => {
-    expect(out(convertBase64('RGFpbHlUb29sc0lE', 'decode'))).toBe('DailyToolsID')
+    expect(out(convertBase64('U2FrdUtpcmEyMDI2', 'decode'))).toBe('SakuKira2026')
   })
   it('ASCII, Unicode, emoji', () => {
     expect(out(decodeBase64('SGFsbyBEdW5pYSE='))).toBe('Halo Dunia!')
@@ -42,7 +42,7 @@ describe('Base64 decode', () => {
     expect(out(decodeBase64('8J+YgA=='))).toBe('😀')
   })
   it('spasi di awal/akhir dan Enter di tengah dibersihkan', () => {
-    expect(out(decodeBase64('  RGFpbHlU\nb29sc0lE \n'))).toBe('DailyToolsID')
+    expect(out(decodeBase64('  U2FrdUtp\ncmEyMDI2 \n'))).toBe('SakuKira2026')
   })
   it('padding = yang hilang dan varian URL-safe diterima', () => {
     expect(out(decodeBase64('YQ'))).toBe('a')

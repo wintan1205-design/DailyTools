@@ -52,7 +52,7 @@ export const taxContent: ToolPageContent = {
       'Harga dasar atau DPP (Dasar Pengenaan Pajak) adalah harga sebelum pajak. Pajak dihitung dari angka ini, lalu ditambahkan untuk mendapatkan harga total.',
       'Jika harga yang kamu punya sudah termasuk pajak, kamu tidak bisa langsung mengalikan harga itu dengan tarif. Contohnya Rp1.110.000 × 11% = Rp122.100, padahal pajak di dalamnya hanya Rp110.000. Cara yang benar adalah membagi harga total dengan (1 + tarif), itulah yang dilakukan mode Pisahkan Pajak.',
       'Hasil dihitung sampai sen dan ditampilkan dalam format Rupiah. Karena pembulatan sen, mode Pisahkan Pajak kadang menghasilkan selisih beberapa sen dibanding nota resmi.',
-      'Tarif pajak selalu kamu isi sendiri. DailyToolsID tidak menetapkan tarif resmi karena aturan pajak bisa berubah dan berbeda untuk tiap jenis barang atau jasa. Angka 11% di halaman ini hanya contoh.',
+      'Tarif pajak selalu kamu isi sendiri. SakuKira tidak menetapkan tarif resmi karena aturan pajak bisa berubah dan berbeda untuk tiap jenis barang atau jasa. Angka 11% di halaman ini hanya contoh.',
     ],
   },
   faqs: [

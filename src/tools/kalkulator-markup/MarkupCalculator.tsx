@@ -78,7 +78,7 @@ export function MarkupCalculator() {
       `Harga jual: ${price}`,
       `Profit margin: ${margin}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-markup')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-markup')}`,
     ].join('\n')
   }
 

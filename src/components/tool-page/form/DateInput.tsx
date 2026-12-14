@@ -18,6 +18,7 @@ interface Props {
  * Pemilih tanggal atau jam bawaan browser (di iPhone muncul roda/kalender iOS).
  * min-w-0 + appearance-none: di Safari iOS input tanggal punya lebar minimum sendiri
  * yang bisa membuat layar 320px bergeser ke samping. Teks rata kiri seperti input lain.
+ * max-w-full + box-border: input tanggal/jam tidak boleh melebar keluar panel di Safari iOS (320px & 375px).
  */
 export function DateInput({ id, label, value, onChange, type = 'date', hint, error, min, max }: Props) {
   return (
@@ -31,7 +32,7 @@ export function DateInput({ id, label, value, onChange, type = 'date', hint, err
         onChange={(e) => onChange(e.target.value)}
         className={inputClass(
           !!error,
-          'block min-w-0 appearance-none px-4 text-left [&::-webkit-date-and-time-value]:text-left [color-scheme:light] dark:[color-scheme:dark]',
+          'box-border block max-w-full min-w-0 appearance-none px-4 text-left [&::-webkit-date-and-time-value]:text-left [color-scheme:light] dark:[color-scheme:dark]',
         )}
       />
     </Field>

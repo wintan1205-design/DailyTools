@@ -4,7 +4,7 @@ import { REVERSE_MODES, reverseCharacters, reverseLines, reverseText, reverseWor
 
 describe('reverseText', () => {
   it('contoh di halaman', () => {
-    expect(reverseText('DailyToolsID', 'characters')).toBe('DIslooTyliaD')
+    expect(reverseText('SakuKira', 'characters')).toBe('ariKukaS')
     expect(reverseText('Halo Dunia', 'characters')).toBe('ainuD olaH')
     expect(reverseText('Halo Dunia', 'words')).toBe('Dunia Halo')
     expect(reverseText('satu\ndua\ntiga', 'lines')).toBe('tiga\ndua\nsatu')
@@ -23,7 +23,7 @@ describe('reverseText', () => {
   it('cara cadangan (browser tanpa Intl.Segmenter) memakai Array.from: emoji tunggal tetap utuh', () => {
     expect(splitCharacters('a😀b', false)).toEqual(['a', '😀', 'b'])
     expect(reverseCharacters('a😀b', false)).toBe('b😀a')
-    expect(reverseCharacters('DailyToolsID', false)).toBe('DIslooTyliaD')
+    expect(reverseCharacters('SakuKira', false)).toBe('ariKukaS')
   })
 
   it('balik urutan kata: spasi dan Enter tetap di tempatnya', () => {

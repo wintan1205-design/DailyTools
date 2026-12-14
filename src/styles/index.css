@@ -5,40 +5,49 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Warna brand DailyToolsID.
-     Navy = identitas (logo, judul, elemen terpilih). Biru = aksen interaktif saja. */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eef3fe;
-  --color-navy: #0f172a;
-  --color-ink: #1e293b;
-  --color-surface: #f6f5f2;
-  --color-canvas: #fbfbf9;
-  /* Mode gelap: arang netral, bukan navy kebiruan. */
-  --color-night: #0f1114;
-  --color-night-card: #171a1f;
-  --color-night-raised: #1e2228;
+  /* Palet SakuKira: Cream, Hitam Arang, dan Cokelat Tembaga.
+     primary = tombol aksi utama, accent = link/sorotan/fokus.
+     Nilai mode gelap ditukar lewat blok `.dark` di bawah. */
+  --color-primary: #1c1917;
+  --color-primary-hover: #2e2925;
+  --color-on-primary: #faf7f2;
+  --color-accent: #b4693e;
+  --color-accent-hover: #9a552e;
+  --color-accent-soft: #f5e6dc;
+  /* Tembaga #B4693E hanya 3,9:1 di atas cream (gagal AA untuk teks kecil),
+     jadi teks/link aksen memakai tembaga yang lebih gelap (5,3:1). */
+  --color-accent-text: #9a552e;
+  --color-accent-text-hover: #7f4524;
+  --color-navy: #1c1917; /* warna identitas (judul, logo, pilihan aktif) */
+  --color-ink: #1c1917;
+  --color-surface: #f2ece1;
+  --color-canvas: #faf7f2;
+  --color-line: #e2d9c8;
+  --color-cream: #f5efe6;
+  /* Mode gelap: espresso hangat. */
+  --color-night: #141210;
+  --color-night-card: #1e1b18;
+  --color-night-raised: #292521;
+  --color-night-line: #332e29;
 
-  /* Abu-abu netral hangat menggantikan slate (yang kebiruan). */
-  --color-slate-50: #f8f8f6;
-  --color-slate-100: #f1f0ed;
-  --color-slate-200: #e6e4df;
-  --color-slate-300: #d3d0c9;
-  --color-slate-400: #a29f97;
-  --color-slate-500: #69665f; /* digelapkan agar kontras teks min. 4,5:1 */
-  --color-slate-600: #55524c;
-  --color-slate-700: #34363b;
-  --color-slate-800: #25282d;
-  --color-slate-900: #1a1d21;
-  --color-slate-950: #0f1114;
-  --color-blue-300: #a9c4fb;
-  --color-blue-400: #7ea6f8;
+  /* Abu-abu kecokelatan hangat menggantikan slate. */
+  --color-slate-50: #fbf8f3;
+  --color-slate-100: #f2ece1;
+  --color-slate-200: #e2d9c8;
+  --color-slate-300: #d3c8b6;
+  --color-slate-400: #a8a29e;
+  --color-slate-500: #57534e; /* teks sekunder, kontras min. 4,5:1 di atas cream */
+  --color-slate-600: #4a4541;
+  --color-slate-700: #3d3731;
+  --color-slate-800: #292521;
+  --color-slate-900: #1e1b18;
+  --color-slate-950: #141210;
 
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04);
-  --shadow-card-hover: 0 1px 2px rgb(28 25 23 / 0.04), 0 12px 32px -14px rgb(15 23 42 / 0.16);
+  --shadow-card-hover: 0 1px 2px rgb(28 25 23 / 0.04), 0 12px 32px -14px rgb(28 25 23 / 0.16);
 
   --animate-fade-up: fade-up 0.4s ease-out both;
   @keyframes fade-up {
@@ -48,6 +57,16 @@
 }
 
 @layer base {
+  .dark {
+    --color-primary: #f5efe6;
+    --color-primary-hover: #e6dccd;
+    --color-on-primary: #141210;
+    --color-accent: #d4885a;
+    --color-accent-hover: #e09c72;
+    --color-accent-soft: #2e2119;
+    --color-accent-text: #d4885a;
+    --color-accent-text-hover: #e09c72;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -55,13 +74,20 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-canvas font-sans text-ink antialiased dark:bg-night dark:text-slate-200;
+    @apply bg-canvas font-sans text-ink antialiased dark:bg-night dark:text-cream;
+  }
+  /* Safari iOS: input tanggal/jam punya lebar minimum sendiri; jangan sampai keluar panel. */
+  input[type='date'],
+  input[type='time'] {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
   ::selection {
-    @apply bg-primary/20;
+    @apply bg-accent/25;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -74,7 +100,7 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-slate-200/90 bg-white shadow-card dark:border-white/[0.07] dark:bg-night-card dark:shadow-none;
+    @apply rounded-2xl border border-slate-200/90 bg-white shadow-card dark:border-night-line dark:bg-night-card dark:shadow-none;
   }
   .icon-tile {
     @apply flex shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-surface text-navy dark:border-white/[0.06] dark:bg-night-raised dark:text-slate-200;
@@ -83,9 +109,9 @@
     @apply max-w-none text-[15px] leading-7 text-slate-600 dark:text-slate-300;
   }
   .prose-dt h2 {
-    @apply mt-10 mb-3 text-xl font-semibold tracking-tight text-ink dark:text-white;
+    @apply mt-10 mb-3 text-xl font-semibold tracking-tight text-ink dark:text-cream;
   }
   .prose-dt p { @apply mb-4; }
   .prose-dt ul { @apply mb-4 list-disc space-y-1.5 pl-5; }
-  .prose-dt a { @apply font-medium text-primary underline-offset-2 hover:underline dark:text-blue-400; }
+  .prose-dt a { @apply font-medium text-accent-text underline underline-offset-2 hover:text-accent-text-hover; }
 }

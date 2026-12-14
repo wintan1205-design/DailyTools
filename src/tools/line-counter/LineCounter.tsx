@@ -48,7 +48,7 @@ export function LineCounter() {
         `Baris terpanjang: ${n(stats.longestLine)} karakter`,
         `Rata-rata karakter per baris: ${avg}`,
         '',
-        `Hitung di DailyToolsID: ${absoluteUrl('/line-counter')}`,
+        `Hitung di SakuKira: ${absoluteUrl('/line-counter')}`,
       ].join('\n')
     }
   }

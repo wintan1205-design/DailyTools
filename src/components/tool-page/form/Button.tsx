@@ -4,10 +4,10 @@ import { cn } from '@/lib/cn'
 type Variant = 'primary' | 'secondary' | 'ghost'
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-primary text-white shadow-sm hover:bg-primary-hover',
+  primary: 'bg-primary text-on-primary shadow-sm hover:bg-primary-hover',
   secondary:
     'border border-slate-300 bg-white text-ink hover:bg-slate-50 dark:border-white/10 dark:bg-night-raised dark:text-slate-100 dark:hover:bg-slate-800',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
+  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cream',
 }
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

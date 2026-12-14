@@ -16,7 +16,7 @@ export function InfoLayout({ title, description, path, children }: Props) {
       <Seo title={title} description={description} path={path} />
       <Container className="max-w-3xl py-8 sm:py-12">
         <Breadcrumbs items={[{ name: 'Beranda', path: '/' }, { name: title }]} />
-        <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-white">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl dark:text-cream">{title}</h1>
         <div className="prose-dt mt-6">{children}</div>
       </Container>
     </>

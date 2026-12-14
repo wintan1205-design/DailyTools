@@ -135,7 +135,7 @@ export function UnitConverterTool<Id extends string>({
       `${inputText} = ${resultText}`,
       ...(others.length > 0 ? ['', 'Padanan lain:', ...others.map((o) => `${inputText} = ${o.text}`)] : []),
       '',
-      `Konversi di DailyToolsID: ${absoluteUrl(path)}`,
+      `Konversi di SakuKira: ${absoluteUrl(path)}`,
     ].join('\n')
   }
 

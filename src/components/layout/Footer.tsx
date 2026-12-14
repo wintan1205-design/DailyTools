@@ -11,17 +11,17 @@ export function Footer() {
       <Container className="py-12 pb-[max(3rem,env(safe-area-inset-bottom))]">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo tagline="always" />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              {SITE.tagline} Alat bantu online gratis untuk kebutuhan sehari-hari, tanpa perlu daftar akun.
+              Kalkulator dan alat bantu online gratis untuk kebutuhan sehari-hari, tanpa perlu daftar akun.
             </p>
           </div>
           <nav aria-label="Kategori">
-            <h2 className="text-sm font-semibold text-ink dark:text-white">Kategori</h2>
+            <h2 className="text-sm font-semibold text-ink dark:text-cream">Kategori</h2>
             <ul className="mt-3 space-y-2">
               {CATEGORIES.map((c) => (
                 <li key={c.id}>
-                  <Link to={c.slug} className="text-sm text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-blue-400">
+                  <Link to={c.slug} className="text-sm text-slate-500 hover:text-accent-text dark:text-slate-400">
                     {c.name}
                   </Link>
                 </li>
@@ -29,11 +29,11 @@ export function Footer() {
             </ul>
           </nav>
           <nav aria-label="Informasi">
-            <h2 className="text-sm font-semibold text-ink dark:text-white">Informasi</h2>
+            <h2 className="text-sm font-semibold text-ink dark:text-cream">Informasi</h2>
             <ul className="mt-3 space-y-2">
               {INFO_PAGES.map((p) => (
                 <li key={p.path}>
-                  <Link to={p.path} className="text-sm text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-blue-400">
+                  <Link to={p.path} className="text-sm text-slate-500 hover:text-accent-text dark:text-slate-400">
                     {p.name}
                   </Link>
                 </li>

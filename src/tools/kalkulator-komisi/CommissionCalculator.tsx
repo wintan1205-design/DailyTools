@@ -77,7 +77,7 @@ export function CommissionCalculator() {
       `Nominal komisi: ${commission}`,
       `Sisa penjualan: ${net}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-komisi')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-komisi')}`,
     ].join('\n')
   }
 

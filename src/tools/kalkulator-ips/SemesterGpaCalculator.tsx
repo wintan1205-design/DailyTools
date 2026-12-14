@@ -122,7 +122,7 @@ export function SemesterGpaCalculator() {
       `Total SKS: ${sks}`,
       `Total bobot mutu: ${points}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-ips')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-ips')}`,
     ].join('\n')
   }
 

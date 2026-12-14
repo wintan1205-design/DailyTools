@@ -95,7 +95,7 @@ export function TaxCalculator() {
       `Nominal pajak: ${tax}`,
       `Harga termasuk pajak: ${total}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-pajak')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-pajak')}`,
     ].join('\n')
   }
 

@@ -151,7 +151,7 @@ export function GpaCalculator() {
       `Total bobot mutu: ${points}`,
       `Predikat umum: ${result.predicate}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-ipk')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-ipk')}`,
     ].join('\n')
   }
 
@@ -263,7 +263,7 @@ export function GpaCalculator() {
 function RowCardStatic({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="min-w-0 rounded-xl border border-slate-200/90 bg-surface p-3 sm:p-4 dark:border-white/[0.07] dark:bg-night-raised/60">
-      <legend className="float-left mb-2.5 w-full text-[15px] font-bold text-ink dark:text-white">{title}</legend>
+      <legend className="float-left mb-2.5 w-full text-[15px] font-bold text-ink dark:text-cream">{title}</legend>
       <div className="clear-both grid grid-cols-2 gap-3 [&>*]:min-w-0">{children}</div>
     </fieldset>
   )
@@ -276,7 +276,7 @@ function PredicateTable({ active }: { active?: string }) {
       aria-labelledby="predikat-ipk"
       className="rounded-2xl border border-slate-200/90 p-4 sm:p-5 dark:border-white/[0.07]"
     >
-      <h2 id="predikat-ipk" className="text-sm font-semibold text-ink dark:text-white">
+      <h2 id="predikat-ipk" className="text-sm font-semibold text-ink dark:text-cream">
         Referensi predikat kelulusan umum
       </h2>
       <table className="mt-3 w-full text-sm">
@@ -290,7 +290,7 @@ function PredicateTable({ active }: { active?: string }) {
           {GPA_PREDICATES.map((p) => {
             const on = p.label === active
             return (
-              <tr key={p.label} className={on ? 'font-semibold text-navy dark:text-white' : 'text-slate-600 dark:text-slate-300'}>
+              <tr key={p.label} className={on ? 'font-semibold text-navy dark:text-cream' : 'text-slate-600 dark:text-slate-300'}>
                 <td className="py-2 pr-3 whitespace-nowrap tabular-nums">{p.range}</td>
                 <td className="py-2 text-right">
                   {p.label}

@@ -20,15 +20,19 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-slate-200/70 dark:border-white/[0.06]">
       <Container className="relative pt-14 pb-16 text-center sm:pt-24 sm:pb-24">
         <p className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-night-card dark:text-slate-300">
-          <Zap className="size-3.5 text-primary dark:text-blue-400" aria-hidden />
-          {SITE.tagline}
+          <Zap className="size-3.5 text-accent" aria-hidden />
+          Kalkulator &amp; alat bantu online gratis
         </p>
-        <h1 className="mx-auto mt-6 max-w-3xl text-[2.1rem] leading-[1.12] font-extrabold tracking-[-0.03em] text-navy sm:text-6xl sm:leading-[1.05] dark:text-white">
-          All Your Everyday Tools <span className="text-slate-500 sm:block">in One Place<span className="text-primary dark:text-blue-400">.</span></span>
+        <h1 className="mx-auto mt-6 max-w-3xl text-[2.1rem] leading-[1.12] font-extrabold tracking-[-0.03em] text-navy sm:text-6xl sm:leading-[1.05] dark:text-cream">
+          {SITE.name}
+          <span className="mt-2 block text-[1.6rem] leading-[1.15] text-slate-500 sm:text-5xl dark:text-slate-400">
+            <span aria-hidden className="text-accent">— </span>
+            {SITE.tagline}
+          </span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-          Gunakan berbagai alat bantu online untuk menghitung, mengonversi, dan menyelesaikan kebutuhan sehari-hari
-          dengan mudah.
+          Hitung diskon, cicilan, HPP, IPK, konversi satuan, dan banyak lagi langsung dari HP. Semua gratis, cepat, dan
+          tanpa perlu daftar akun.
         </p>
         <div className="mx-auto mt-8 max-w-xl">
           <HeroSearch />
@@ -36,7 +40,7 @@ function Hero() {
         <div className="mt-6 flex justify-center">
           <a
             href="#kategori"
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-[15px] font-semibold text-white shadow-sm transition-all hover:bg-primary-hover active:scale-[0.98]"
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-[15px] font-semibold text-on-primary shadow-sm transition-all hover:bg-primary-hover active:scale-[0.98]"
           >
             Explore Tools <ArrowRight className="size-4" aria-hidden />
           </a>
@@ -64,7 +68,7 @@ function EmptyState({ icon: Icon, title, text }: { icon: typeof Clock; title: st
         <Icon className="size-5" aria-hidden />
       </div>
       <div>
-        <p className="text-sm font-medium text-ink dark:text-white">{title}</p>
+        <p className="text-sm font-medium text-ink dark:text-cream">{title}</p>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{text}</p>
       </div>
     </div>
@@ -88,7 +92,7 @@ function PersonalSections() {
             title="Recently Used"
             description="Tools yang terakhir kamu buka di perangkat ini."
             action={
-              <button type="button" onClick={clearRecent} className="text-sm font-medium text-slate-500 hover:text-primary">
+              <button type="button" onClick={clearRecent} className="text-sm font-medium text-slate-500 hover:text-accent-text">
                 Hapus riwayat
               </button>
             }
@@ -159,13 +163,13 @@ export function HomePage() {
         </section>
 
         <div className="mt-12 flex flex-col items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-6 text-center sm:mt-16 sm:p-8 dark:border-white/[0.07] dark:bg-night-card">
-          <p className="text-lg font-semibold text-navy dark:text-white">Butuh tools lain?</p>
+          <p className="text-lg font-semibold text-navy dark:text-cream">Butuh tools lain?</p>
           <p className="max-w-md text-sm text-slate-500 dark:text-slate-400">
             Lihat daftar lengkap {TOOLS.length} tools dalam 7 kategori, lengkap dengan filter per kategori.
           </p>
           <Link
             to={ALL_TOOLS_PATH}
-            className="mt-2 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-[15px] font-semibold text-white shadow-sm transition-all hover:bg-primary-hover active:scale-[0.98]"
+            className="mt-2 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-[15px] font-semibold text-on-primary shadow-sm transition-all hover:bg-primary-hover active:scale-[0.98]"
           >
             Lihat semua tools <ArrowRight className="size-4" aria-hidden />
           </Link>

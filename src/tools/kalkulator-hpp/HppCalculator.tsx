@@ -82,7 +82,7 @@ export function HppCalculator() {
       `Jumlah produk: ${units}`,
       `HPP per unit: ${hpp}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-hpp')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-hpp')}`,
     ].join('\n')
   }
 

@@ -17,18 +17,18 @@ export const base64Content: ToolPageContent = {
   examples: [
     {
       title: 'Encode ke Base64',
-      description: 'Input: "DailyToolsID" (12 karakter)',
+      description: 'Input: "SakuKira2026" (12 karakter)',
       rows: [
         { label: '12 byte → 16 karakter Base64', value: 'tanpa tanda =' },
-        { label: 'Hasil', value: 'RGFpbHlUb29sc0lE', strong: true, code: true },
+        { label: 'Hasil', value: 'U2FrdUtpcmEyMDI2', strong: true, code: true },
       ],
     },
     {
       title: 'Decode dari Base64',
-      description: 'Input: "RGFpbHlUb29sc0lE"',
+      description: 'Input: "U2FrdUtpcmEyMDI2"',
       rows: [
         { label: 'Jumlah karakter', value: '16 → 12' },
-        { label: 'Hasil', value: 'DailyToolsID', strong: true },
+        { label: 'Hasil', value: 'SakuKira2026', strong: true },
       ],
     },
   ],

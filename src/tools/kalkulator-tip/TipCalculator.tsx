@@ -95,7 +95,7 @@ export function TipCalculator() {
       `Total pembayaran: ${total}`,
       ...(shared ? [`Dibagi: ${people}`, `Tip per orang: ${tipPer}`, `Total per orang: ${totalPer}`] : []),
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-tip')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-tip')}`,
     ].join('\n')
   }
 

@@ -89,7 +89,7 @@ export function MarginCalculator() {
       `Profit margin: ${margin}`,
       `Markup: ${markup}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-margin')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-margin')}`,
     ].join('\n')
   }
 

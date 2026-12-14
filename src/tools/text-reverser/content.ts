@@ -17,9 +17,9 @@ export const textReverserContent: ToolPageContent = {
   examples: [
     {
       title: 'Balik Karakter',
-      description: 'Input: "DailyToolsID"',
+      description: 'Input: "SakuKira"',
       rows: [
-        { label: 'Hasil', value: 'DIslooTyliaD', strong: true },
+        { label: 'Hasil', value: 'ariKukaS', strong: true },
         { label: '"Halo Dunia" menjadi', value: 'ainuD olaH' },
       ],
     },

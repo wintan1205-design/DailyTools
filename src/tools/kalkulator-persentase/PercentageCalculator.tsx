@@ -163,7 +163,7 @@ export function PercentageCalculator() {
         `Hasil Kalkulator Persentase (${result.title})`,
         ...result.rows.map((r) => `${r.label}: ${r.value}`),
         '',
-        `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-persentase')}`,
+        `Hitung di SakuKira: ${absoluteUrl('/kalkulator-persentase')}`,
       ].join('\n')
     : undefined
 
@@ -191,9 +191,9 @@ export function PercentageCalculator() {
                 <label
                   key={m.id}
                   className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15 sm:flex-col sm:gap-1',
+                    'flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/30 sm:flex-col sm:gap-1',
                     active
-                      ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy'
+                      ? 'border-navy bg-navy text-white dark:border-cream dark:bg-cream dark:text-navy'
                       : 'border-slate-200 bg-white text-ink hover:border-slate-300 dark:border-white/10 dark:bg-night-raised dark:text-slate-100',
                   )}
                 >

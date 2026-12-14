@@ -98,7 +98,7 @@ export function QrCodeGenerator() {
           onChange={setText}
           error={error}
           rows={4}
-          placeholder="Contoh: https://dailytoolsid.netlify.app atau https://wa.me/628xxxxxxxxxx"
+          placeholder="Contoh: https://sakukira.netlify.app atau https://wa.me/628xxxxxxxxxx"
           hint={`${formatNumber(countCharacters(text), 0)} / ${formatNumber(QR_MAX_CHARACTERS, 0)} karakter.`}
         />
         <OptionGroup name="qr-size" legend="Ukuran gambar" value={size} options={SIZE_OPTIONS} onChange={setSize} />

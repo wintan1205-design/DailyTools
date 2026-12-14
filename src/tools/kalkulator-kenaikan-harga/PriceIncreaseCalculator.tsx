@@ -76,7 +76,7 @@ export function PriceIncreaseCalculator() {
       `Nominal kenaikan: ${increase}`,
       `Harga baru: ${newPrice}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-kenaikan-harga')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-kenaikan-harga')}`,
     ].join('\n')
   }
 

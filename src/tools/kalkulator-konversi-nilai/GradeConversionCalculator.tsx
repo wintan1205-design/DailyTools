@@ -72,7 +72,7 @@ export function GradeConversionCalculator() {
       `Nilai huruf: ${result.letter} (bobot ${formatGpa(result.weight)})`,
       `Predikat: ${result.predicate}, ${result.status}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-konversi-nilai')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-konversi-nilai')}`,
     ].join('\n')
   }
 
@@ -112,7 +112,7 @@ export function GradeConversionCalculator() {
 function ScaleTable({ scale, activeLetter }: { scale: ConversionScale; activeLetter?: string }) {
   return (
     <section aria-labelledby="tabel-skala" className="rounded-2xl border border-slate-200/90 p-3.5 sm:p-5 dark:border-white/[0.07]">
-      <h2 id="tabel-skala" className="text-sm font-semibold text-ink dark:text-white">
+      <h2 id="tabel-skala" className="text-sm font-semibold text-ink dark:text-cream">
         Tabel {SCALE_LABEL[scale]}
       </h2>
       <table className="mt-3 w-full text-sm tabular-nums">
@@ -130,7 +130,7 @@ function ScaleTable({ scale, activeLetter }: { scale: ConversionScale; activeLet
             return (
               <tr
                 key={b.letter}
-                className={cn(on ? 'bg-primary/[0.06] font-semibold text-navy dark:bg-white/[0.06] dark:text-white' : 'text-slate-600 dark:text-slate-300')}
+                className={cn(on ? 'bg-accent-soft font-semibold text-navy dark:text-cream' : 'text-slate-600 dark:text-slate-300')}
               >
                 <td className="py-2 pr-2 whitespace-nowrap">
                   {formatFixed2(b.min)}–{formatFixed2(b.maxLabel)}

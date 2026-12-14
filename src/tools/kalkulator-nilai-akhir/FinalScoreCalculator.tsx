@@ -120,7 +120,7 @@ export function FinalScoreCalculator() {
       `Nilai akhir: ${score}`,
       `Nilai huruf (referensi): ${result.letter}, ${result.predicate}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-nilai-akhir')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-nilai-akhir')}`,
     ].join('\n')
   }
 

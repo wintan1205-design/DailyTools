@@ -5,7 +5,7 @@ import type { ToolPageContent, ToolTable } from '@/tools/types'
 import { ToolGrid } from '@/components/tools/ToolGrid'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
-const h2Class = 'text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl dark:text-white'
+const h2Class = 'text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl dark:text-cream'
 
 export function HowToSection({ steps }: { steps: string[] }) {
   return (
@@ -16,7 +16,7 @@ export function HowToSection({ steps }: { steps: string[] }) {
       <ol className="mt-5 space-y-3">
         {steps.map((step, i) => (
           <li key={step} className="flex gap-3.5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white dark:bg-white dark:text-navy">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white dark:bg-cream dark:text-navy">
               {i + 1}
             </span>
             <p className="pt-0.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">{step}</p>
@@ -36,7 +36,7 @@ export function ExamplesSection({ examples }: { examples: ToolPageContent['examp
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {examples.map((ex) => (
           <article key={ex.title} className="card p-5">
-            <h3 className="font-semibold text-ink dark:text-white">{ex.title}</h3>
+            <h3 className="font-semibold text-ink dark:text-cream">{ex.title}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{ex.description}</p>
             <dl className="mt-4 space-y-2 border-t border-slate-200/80 pt-3 dark:border-white/[0.07]">
               {ex.rows.map((r) => (
@@ -45,7 +45,7 @@ export function ExamplesSection({ examples }: { examples: ToolPageContent['examp
                   <dd
                     className={cn(
                       r.strong
-                        ? 'text-right font-bold text-navy tabular-nums dark:text-white'
+                        ? 'text-right font-bold text-navy tabular-nums dark:text-cream'
                         : 'text-right font-medium text-ink tabular-nums dark:text-slate-100',
                       r.code && 'min-w-0 font-mono [overflow-wrap:anywhere]',
                     )}
@@ -69,7 +69,7 @@ export function AboutSection({ about }: { about: NonNullable<ToolPageContent['ab
         {about.title}
       </h2>
       {about.formula && (
-        <div className="mt-5 space-y-1.5 rounded-2xl border border-slate-200/90 bg-surface p-4 font-medium text-ink sm:p-5 dark:border-white/[0.07] dark:bg-night-raised dark:text-white">
+        <div className="mt-5 space-y-1.5 rounded-2xl border border-slate-200/90 bg-surface p-4 font-medium text-ink sm:p-5 dark:border-white/[0.07] dark:bg-night-raised dark:text-cream">
           {about.formula.map((f) => (
             <p key={f} className="text-[15px]">
               {f}
@@ -94,10 +94,10 @@ function InfoTable({ table }: { table: ToolTable }) {
       role="region"
       aria-label={table.caption}
       tabIndex={0}
-      className="mt-5 overflow-x-auto rounded-2xl border border-slate-200/90 outline-none focus-visible:ring-4 focus-visible:ring-primary/15 dark:border-white/[0.07]"
+      className="mt-5 overflow-x-auto rounded-2xl border border-slate-200/90 outline-none focus-visible:ring-4 focus-visible:ring-accent/30 dark:border-white/[0.07]"
     >
       <table className="w-full text-left text-sm">
-        <caption className="bg-surface px-3 pt-3.5 sm:px-4 pb-2 text-left font-semibold text-ink dark:bg-night-raised dark:text-white">
+        <caption className="bg-surface px-3 pt-3.5 sm:px-4 pb-2 text-left font-semibold text-ink dark:bg-night-raised dark:text-cream">
           {table.caption}
         </caption>
         <thead className="bg-surface dark:bg-night-raised">
@@ -114,7 +114,7 @@ function InfoTable({ table }: { table: ToolTable }) {
             <tr key={row.join('|')}>
               {row.map((cell, i) =>
                 i === 0 ? (
-                  <th key={i} scope="row" className="px-3 py-2.5 font-medium text-ink sm:px-4 dark:text-white">
+                  <th key={i} scope="row" className="px-3 py-2.5 font-medium text-ink sm:px-4 dark:text-cream">
                     {cell}
                   </th>
                 ) : (
@@ -140,7 +140,7 @@ export function FaqSection({ faqs }: { faqs: ToolPageContent['faqs'] }) {
       <div className="mt-5 divide-y divide-slate-200/80 rounded-2xl border border-slate-200/90 bg-white dark:divide-white/[0.07] dark:border-white/[0.07] dark:bg-night-card">
         {faqs.map((f) => (
           <details key={f.question} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink marker:hidden dark:text-white [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink marker:hidden dark:text-cream [&::-webkit-details-marker]:hidden">
               <h3 className="text-[15px] leading-snug">{f.question}</h3>
               <ChevronDown
                 className="size-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180"

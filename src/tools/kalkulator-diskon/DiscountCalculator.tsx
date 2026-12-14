@@ -76,7 +76,7 @@ export function DiscountCalculator() {
       `Potongan: ${discount}`,
       `Harga setelah diskon: ${finalPrice}`,
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-diskon')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-diskon')}`,
     ].join('\n')
   }
 

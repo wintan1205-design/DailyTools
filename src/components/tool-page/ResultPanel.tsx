@@ -126,7 +126,7 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
                   aria-labelledby="hasil-teks-label"
                   tabIndex={0}
                   className={cn(
-                    'mt-1.5 max-h-80 overflow-auto rounded-xl border border-slate-200 bg-white p-3.5 text-[15px] leading-relaxed whitespace-pre-wrap text-ink outline-none focus-visible:ring-4 focus-visible:ring-primary/15 dark:border-white/10 dark:bg-night-card dark:text-white',
+                    'mt-1.5 max-h-80 overflow-auto rounded-xl border border-slate-200 bg-white p-3.5 text-[15px] leading-relaxed whitespace-pre-wrap text-ink outline-none focus-visible:ring-4 focus-visible:ring-accent/30 dark:border-white/10 dark:bg-night-card dark:text-cream',
                     output.code ? 'font-mono [overflow-wrap:anywhere] break-all' : 'break-words',
                   )}
                 >
@@ -143,7 +143,7 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
                 <p className="text-sm text-slate-600 dark:text-slate-300">{primary.label}</p>
                 <p
                   className={cn(
-                    'mt-1 font-extrabold tracking-tight break-words text-navy tabular-nums dark:text-white',
+                    'mt-1 font-extrabold tracking-tight break-words text-navy tabular-nums dark:text-cream',
                     // Angka sangat panjang (ratusan miliar ke atas) diperkecil sedikit agar tetap satu baris di HP.
                     primary.value.length > 20
                       ? 'text-xl sm:text-2xl'
@@ -163,7 +163,7 @@ export function ResultPanel({ rows, explanation, shareText, shareTitle, emptyTex
                   // angka turun utuh ke baris berikutnya (rata kanan), bukan terpotong di tengah.
                   <div key={r.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-3">
                     <dt className="text-sm text-slate-600 dark:text-slate-300">{r.label}</dt>
-                    <dd className="ml-auto max-w-full min-w-0 text-right text-[15px] font-semibold break-words text-ink tabular-nums dark:text-white">
+                    <dd className="ml-auto max-w-full min-w-0 text-right text-[15px] font-semibold break-words text-ink tabular-nums dark:text-cream">
                       {r.value}
                     </dd>
                   </div>

@@ -32,7 +32,7 @@ export function ToolCard({ tool, showCategory = true }: Props) {
           <Icon className="size-5" aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[15px] leading-snug font-semibold text-ink dark:text-white">
+          <h3 className="text-[15px] leading-snug font-semibold text-ink dark:text-cream">
             {available ? (
               <Link to={toolPath(tool)} className="after:absolute after:inset-0 after:rounded-2xl">
                 {tool.name}
@@ -52,7 +52,7 @@ export function ToolCard({ tool, showCategory = true }: Props) {
       </div>
       <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{tool.description}</p>
       {available && (
-        <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary dark:text-blue-400">
+        <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-text">
           Buka tools <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </span>
       )}

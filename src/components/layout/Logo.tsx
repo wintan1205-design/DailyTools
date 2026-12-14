@@ -1,26 +1,53 @@
 import { Link } from 'react-router-dom'
 import { SITE } from '@/config/site'
+import { LOGO_PATHS } from '@/components/brand/logoGeometry'
+import { cn } from '@/lib/cn'
 
-// Logo "Rakit (I + D)": batang biru (I) + lengkung navy (D) yang dirakit menjadi huruf D.
-export function LogoMark({ className = 'size-8' }: { className?: string }) {
+/**
+ * Ikon SakuKira: monogram "SK" + busur skala ukur + jarum tembaga.
+ * Warna garis mengikuti `currentColor` (arang di mode terang, cream di mode gelap),
+ * aksen memakai token `accent` yang otomatis lebih terang di mode gelap.
+ * `detail` menampilkan garis skala kecil (matikan untuk ukuran sangat kecil).
+ */
+export function LogoMark({ className = 'size-9', detail = true }: { className?: string; detail?: boolean }) {
+  const p = LOGO_PATHS
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <rect x="9" y="9" width="7.5" height="30" rx="3.75" className="fill-primary dark:fill-blue-400" />
-      <path
-        fillRule="evenodd"
-        d="M21 9h4a15 15 0 0 1 0 30h-4Z M21 16.5h4a7.5 7.5 0 0 1 0 15h-4Z"
-        className="fill-navy dark:fill-white"
-      />
+    <svg viewBox="0 0 48 48" className={cn('shrink-0 text-navy dark:text-cream', className)} aria-hidden>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path d={p.arc} strokeWidth="1.8" />
+        {detail && <path d={p.ticks} className="stroke-accent" strokeWidth="0.9" />}
+        <path d={p.s} strokeWidth="3.4" />
+        <path d={p.k} strokeWidth="3.4" />
+      </g>
+      <path d={p.needle} className="fill-accent" />
+      <circle cx={p.pivot.cx} cy={p.pivot.cy} r={p.pivot.r} fill="currentColor" />
     </svg>
   )
 }
 
-export function Logo({ onClick }: { onClick?: () => void }) {
+/**
+ * Logo lengkap: ikon + "SakuKira". Tagline muncul jika `tagline` aktif:
+ * - header: tagline hanya dari layar ≥ 400px (di 320px cukup ikon + nama agar tidak turun baris);
+ * - footer: tagline selalu tampil.
+ */
+export function Logo({ onClick, tagline = 'wide' }: { onClick?: () => void; tagline?: 'wide' | 'always' | 'never' }) {
   return (
-    <Link to="/" onClick={onClick} className="flex items-center gap-2 rounded-lg" aria-label={`${SITE.name}, ke beranda`}>
+    <Link to="/" onClick={onClick} className="flex min-w-0 items-center gap-2 rounded-lg" aria-label={`${SITE.name}, ke beranda`}>
       <LogoMark />
-      <span className="text-[17px] font-extrabold tracking-[-0.02em] text-navy dark:text-white">
-        DailyTools<span className="text-primary dark:text-blue-400">ID</span>
+      <span className="flex min-w-0 flex-col leading-none">
+        <span className="text-[18px] font-extrabold tracking-[-0.02em] whitespace-nowrap text-navy dark:text-cream">
+          {SITE.name}
+        </span>
+        {tagline !== 'never' && (
+          <span
+            className={cn(
+              'mt-1 text-[11px] font-medium whitespace-nowrap text-slate-500 dark:text-slate-400',
+              tagline === 'wide' && 'hidden min-[400px]:block',
+            )}
+          >
+            {SITE.tagline}
+          </span>
+        )}
       </span>
     </Link>
   )

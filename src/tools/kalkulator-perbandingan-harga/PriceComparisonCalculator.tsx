@@ -104,7 +104,7 @@ export function PriceComparisonCalculator() {
       `Kesimpulan: ${verdict}`,
       ...(result.cheaper === 'sama' ? [] : [`Selisih: ${diff} (lebih hemat ${savings})`]),
       '',
-      `Hitung di DailyToolsID: ${absoluteUrl('/kalkulator-perbandingan-harga')}`,
+      `Hitung di SakuKira: ${absoluteUrl('/kalkulator-perbandingan-harga')}`,
     ].join('\n')
   }
 
@@ -113,7 +113,7 @@ export function PriceComparisonCalculator() {
     const qtyField = `qty${key}` as const
     return (
       <fieldset className="space-y-4">
-        <legend className="mb-3 text-base font-bold text-ink dark:text-white">Produk {key}</legend>
+        <legend className="mb-3 text-base font-bold text-ink dark:text-cream">Produk {key}</legend>
         <MoneyInput
           id={`banding-${priceField}`}
           label={`Harga Produk ${key}`}
